@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import io from 'socket.io-client';
 
 const socket = io('http://localhost:8080', {
@@ -12,10 +12,17 @@ const Chat = () => {
 
     // Handle receiving new messages
     useEffect(() => {
-        socket.on('message', (message) => {
-            setMessages((prevMessages) => [...prevMessages, message]);
-        });
-    }, []);
+        // Subscribe to 'message' event
+        const handleMessage = (message) => {
+          setMessages((prevMessages) => [...prevMessages, message]);
+        };
+        socket.on('message', handleMessage);
+      
+        // Unsubscribe from 'message' event when component is unmounted
+        return () => {
+          socket.off('message', handleMessage);
+        };
+      }, []);
 
     // Handle sending messages
     const sendMessage = (e) => {
@@ -23,6 +30,7 @@ const Chat = () => {
         if (input) {
             socket.emit('message', input);
             setInput('');
+            setMessages((prevMessages) => [...prevMessages, input]);
         }
     };
 
