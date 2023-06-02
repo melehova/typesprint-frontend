@@ -1,35 +1,77 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState,useEffect } from "react";
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+// import Header from './components/Header';
+import StartPage from './components/StartPage';
+import Chat from './components/Chat';
 
-function App() {
-  const [count, setCount] = useState(0)
+import { GlobalStyles } from "./components/styles/Global.styled";
+import { Header } from "./components/styles/Header.styled";
+import { Footer } from "./components/styles/Footer.styled";
+import {
+  ThemeContainer,
+  ThemeButton,
+} from "./components/styles/ThemeSwitching.styled";
+import { ThemeProvider } from "styled-components";
+import {
+  light,
+  dark,
+  blue,
+  green,
+  brown,
+  pink,
+} from "./components/styles/Theme.styled";
+
+const App = () => {
+
+  const [selectedTheme, setSelectedTheme] = useState(light);
+  // react hook to get the theme selected by the user that is saved in local storage
+  useEffect(() => {
+    const currentTheme = JSON.parse(localStorage.getItem("current-theme"));
+    if (currentTheme) {
+      setSelectedTheme(currentTheme);
+    }
+  }, []);
+
+  // function to handle user theme selection on click and save it to local storage
+  const HandleThemeChange = (theme) => {
+    setSelectedTheme(theme);
+    localStorage.setItem("current-theme", JSON.stringify(theme));
+  };
 
   return (
-    <>
-      <div>
-        <a href="https://vitejs.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <ThemeProvider theme={selectedTheme}>
+      <Router>
+        <GlobalStyles />
+        <Header>TypeSprint</Header>
+        <ThemeContainer>
+          <span>Themes: </span>
+          <ThemeButton
+            className={`light ${selectedTheme === light ? "active" : ""}`}
+            onClick={() => HandleThemeChange(light)}></ThemeButton>
+          <ThemeButton
+            className={`dark ${selectedTheme === dark ? "active" : ""}`}
+            onClick={() => HandleThemeChange(dark)}></ThemeButton>
+          <ThemeButton
+            className={`blue ${selectedTheme === blue ? "active" : ""}`}
+            onClick={() => HandleThemeChange(blue)}></ThemeButton>
+          <ThemeButton
+            className={`green ${selectedTheme === green ? "active" : ""}`}
+            onClick={() => HandleThemeChange(green)}></ThemeButton>
+          <ThemeButton
+            className={`brown ${selectedTheme === brown ? "active" : ""}`}
+            onClick={() => HandleThemeChange(brown)}></ThemeButton>
+          <ThemeButton
+            className={`pink ${selectedTheme === pink ? "active" : ""}`}
+            onClick={() => HandleThemeChange(pink)}></ThemeButton>
+        </ThemeContainer>
+        <Routes>
+          <Route path="/" element={<StartPage />} />
+          <Route path="/room" element={<Chat />} />
+        </Routes>
+        <Footer><p>foo</p></Footer>
+      </Router>
+    </ThemeProvider>
+  );
+};
 
-export default App
+export default App;
