@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import axios from '../axios';
 import { useDispatch } from 'react-redux';
-import { setUserProfile } from '../store/userReducer';
+import { setUserProfile,clearUserProfile } from '../store/userReducer';
 import { useNavigate } from 'react-router-dom';
 
 const CallbackPage = () => {
@@ -13,10 +13,13 @@ const CallbackPage = () => {
             try {
                 const response = await axios.get('http://localhost:8080/api/profile');
                 dispatch(setUserProfile(response.data));
-
-                navigate('/');
             } catch (error) {
+                if (error.response.status === 401) {
+                    dispatch(clearUserProfile());
+                }
                 throw new Error('Profile fetch failed');
+            } finally {
+                navigate('/');
             }
         };
         fetchUserProfile();
