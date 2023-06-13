@@ -1,13 +1,31 @@
-// import axios from 'axios';
+import styled from 'styled-components';
+
+import TypingBlock from './TypingBlock';
+import { sloganFont, subSloganFont } from '../assets/fonts';
+import { colors } from '../assets/colors';
+
+const Page = styled.div`
+padding: 3rem 0;
+`;
+
+const H1 = styled.h1`
+${sloganFont}
+color: ${colors.primary};
+`;
+
+const H2 = styled.h2`
+${subSloganFont}
+color: ${colors.black};
+`;
 
 const StartPage = () => {
-
+   
     return (
-        <div>
-            <h1>Unauthorized Access</h1>
-            <p>You are not authorized to access this page. Please log in to continue.</p>
-            {/* You can add a login button or a link to your login page */}
-        </div>
+        <Page>
+            <H1>Log in. Type. Conquer!</H1>
+            <H2>Compete with your friends, track more stats, and top the leaderboard.</H2>
+            <TypingBlock />
+        </Page>
     );
 };
 

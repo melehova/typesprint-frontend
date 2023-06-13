@@ -71,6 +71,7 @@ isolation: isolate;
 border-radius: 10px;
 height: 100%;
 position: relative;
+cursor: pointer;
 
 & .name {
     padding: 0.5rem 1rem;
