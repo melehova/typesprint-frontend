@@ -1,5 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit';
 import userReducer from './userReducer';
+import uiReducer from './uiReducer';
 import storage from 'redux-persist/lib/storage';
 import { combineReducers } from 'redux';
 import {
@@ -19,18 +20,8 @@ const persistConfig = {
     storage,
 };
 
-const reducers = combineReducers({ user: userReducer });
+const reducers = combineReducers({ user: userReducer, ui: uiReducer });
 const persistedReducer = persistReducer(persistConfig, reducers);
-
-
-// const store = configureStore({
-//   reducer: {
-//     user: userReducer,
-//     // room: roomReducer,
-//     // competition: competitionReducer,
-//   },
-// });
-
 
 export default configureStore({
     reducer: persistedReducer,
@@ -41,5 +32,3 @@ export default configureStore({
             },
         }),
 });
-
-// export default store;

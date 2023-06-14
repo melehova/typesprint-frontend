@@ -6,6 +6,12 @@ import { basicShadow } from '../assets/shadows';
 import { typingFont } from '../assets/fonts';
 import { colors } from '../assets/colors';
 import { useToggle } from '../utils/hooks';
+import { useSelector, useDispatch } from 'react-redux';
+
+import {
+    setTimerStarted,
+} from '../store/uiReducer';
+
 
 const StyledTypingBlock = styled.div`
 display: flex;
@@ -66,6 +72,8 @@ const TypingBlock = () => {
     const [isCorrect, setCorrect] = useState(true);
 
     const inputRef = useRef(null);
+    const dispatch = useDispatch();
+    const timerStarted = useSelector((state) => state.ui.timerStarted);
 
     useEffect(() => {
         const fetchWords = async () => {
@@ -81,7 +89,7 @@ const TypingBlock = () => {
                 setTypedWords([]);
                 if (inputRef.current) {
                     inputRef.current.innerText = '';
-                } 
+                }
             } catch (error) {
                 throw new Error('Fetch words failed');
             }
@@ -144,6 +152,10 @@ const TypingBlock = () => {
         selection.addRange(range);
 
         setTypedPart(target.innerText);
+
+        if (!timerStarted) {
+            dispatch(setTimerStarted(Date.now()));
+          }
     }
 
     return (
