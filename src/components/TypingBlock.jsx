@@ -1,7 +1,7 @@
 import axios from 'axios';
 // without credentials
 import styled from 'styled-components';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { basicShadow } from '../assets/shadows';
 import { typingFont } from '../assets/fonts';
 import { colors } from '../assets/colors';
@@ -61,10 +61,11 @@ const TypingBlock = () => {
     const [words, setWords] = useState([]);
     const [typedWords, setTypedWords] = useState([]);
     const [typedPart, setTypedPart] = useState('');
-    // const [typedCurrentWord, setTypedCurrentWord] = useState('');
     const [currentWord, setCurrentWord] = useState('');
     const [isCompleted, toggleCompleted] = useToggle(false);
     const [isCorrect, setCorrect] = useState(true);
+
+    const inputRef = useRef(null);
 
     useEffect(() => {
         const fetchWords = async () => {
@@ -77,6 +78,10 @@ const TypingBlock = () => {
                 const set = [...new Set(data)];
                 setWords(set);
                 setCurrentWord(set[0]);
+                setTypedWords([]);
+                if (inputRef.current) {
+                    inputRef.current.innerText = '';
+                } 
             } catch (error) {
                 throw new Error('Fetch words failed');
             }
@@ -157,10 +162,10 @@ const TypingBlock = () => {
                     autoCapitalize="off"
                     spellCheck="false"
                     onInput={handleTypingWord}
+                    ref={inputRef}
                     suppressContentEditableWarning={true}
                     style={{ textDecoration: isCorrect ? 'none' : 'line-through' }}
                 >
-                    {/* {typedCurrentWord} */}
                 </div>
             </div>
 
