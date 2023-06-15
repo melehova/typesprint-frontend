@@ -12,12 +12,14 @@ padding: 2rem 0;
 isolation: isolate;
 
 max-width: 1200px;
+width: 100%;
 background: #FFFFFF;
 margin: 1rem;
 overflow: hidden;
 
 ${basicShadow}
 border-radius: 25px;
+
 & .words, .typed-words {
     display: flex;
     width: 50%;
