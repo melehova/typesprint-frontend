@@ -36,6 +36,8 @@ const TypingBlock = () => {
             if (inputRef.current) {
                 inputRef.current.innerText = '';
             }
+            inputRef.current.focus();
+
         } catch (error) {
             throw new Error('Fetch words failed');
         }
@@ -67,7 +69,7 @@ const TypingBlock = () => {
             if (typedPart + currentPart === currentWord) {
                 // word is correct
                 setCorrect(true);
-                setWords([currentPart.slice(1), ...rest]);
+                setWords([... new Set([currentPart.slice(1), ...rest])])
                 if (currentPart.length === 1) {
                     // if the end of the word
                     toggleCompleted();
