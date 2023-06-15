@@ -1,6 +1,6 @@
 import axios from 'axios';
 // without credentials
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { useToggle } from '../utils/hooks';
 import { useSelector, useDispatch } from 'react-redux';
 import { StyledTypingBlock } from './styled/TypingBlock';
@@ -19,13 +19,13 @@ const TypingBlock = () => {
 
     const inputRef = useRef(null);
     const dispatch = useDispatch();
-    const {timerStarted, timerExpired, timeLeft} = useSelector((state) => state.ui);
+    const { timerStarted, timerExpired, timeLeft, timerDuration } = useSelector((state) => state.ui);
 
-    const fetchWords = async () => {
+    const fetchWords = useCallback(async () => {
         try {
             const { data } = await axios.get('https://random-word-api.vercel.app/api', {
                 params: {
-                    words: 10
+                    words: timerDuration / 1000 * 5
                 }
             });
             const set = [...new Set(data)];
@@ -39,18 +39,18 @@ const TypingBlock = () => {
         } catch (error) {
             throw new Error('Fetch words failed');
         }
-    };
+    }, [timerDuration]);
 
     useEffect(() => {
         fetchWords();
-    }, []);
+    }, [fetchWords]);
 
     // when restart timer reset words set
     useEffect(() => {
         if (!timerExpired && !timerStarted && timeLeft === null) {
             fetchWords();
         }
-    }, [timerStarted, timerExpired, timeLeft]);
+    }, [timerStarted, timerExpired, timeLeft, fetchWords]);
 
 
     const handleTypingWord = (e) => {

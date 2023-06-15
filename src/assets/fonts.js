@@ -27,9 +27,23 @@ line-height: 25px;
 `;
 
 export const typingFont = `
-ont-family: 'Arvo';
+font-family: 'Arvo';
 font-style: normal;
 font-weight: 400;
 font-size: 48px;
 line-height: 60px;
+`;
+
+export const timeFont = `
+font-style: normal;
+font-weight: 700;
+font-size: 64px;
+line-height: 80px;
+`;
+
+export const plainFont = `
+font-style: normal;
+font-weight: 700;
+font-size: 16px;
+line-height: 20px;
 `;

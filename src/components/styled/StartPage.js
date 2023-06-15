@@ -3,7 +3,7 @@ import { colors } from '../../assets/colors';
 import { sloganFont, subSloganFont } from '../../assets/fonts';
 
 export const Page = styled.div`
-padding: 3rem 0;
+padding: auto 0;
 display: flex;
 flex-direction: column;
 align-items: center;

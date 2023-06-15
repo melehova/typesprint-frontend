@@ -1,5 +1,4 @@
-import styled from 'styled-components';
-import { useEffect } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
     setTimeLeft,
@@ -7,15 +6,23 @@ import {
     setTimerExpired,
     setTimerStarted,
 } from '../store/uiReducer';
-
-const StyledTimer = styled.div`
-background: black;
-`;
+import { StyledTimer, StyledTime, StyledSVG } from './styled/Timer';
+import svgEllipseArc from '../utils/genSvg'
 
 const Timer = () => {
 
     const dispatch = useDispatch();
-    const { timeLeft, timerExpired, timerStarted, timerDuration } = useSelector((state) => state.ui);
+    const { timeLeft, /*timerExpired,*/ timerStarted, timerDuration } = useSelector((state) => state.ui);
+    const [timerSize, setTimerSize] = useState(null);
+    const strokeWidth = 7;
+
+    const timerRef = useRef(null);
+
+    useEffect(() => {
+        const timerElement = timerRef.current;
+        const computedStyles = window.getComputedStyle(timerElement);
+        setTimerSize(+computedStyles.getPropertyValue('height').slice(0, -2));
+    }, []);
 
     useEffect(() => {
         let timerInterval;
@@ -42,7 +49,7 @@ const Timer = () => {
                     dispatch(setTimerStarted(false));
                     clearInterval(timerInterval);
                 }
-            }, 1000);
+            }, timerDuration / 1000);
         }
 
         // Clean up the interval when the component unmounts or the timer is cleared
@@ -51,11 +58,22 @@ const Timer = () => {
         };
     }, [dispatch, timerStarted, timerDuration]);
 
+    /* {timerExpired && timeLeft === null && <div>Time is up!</div>} */
+
     return (
-        <StyledTimer>
-            {timerExpired && timeLeft === null && <div>Time is up!</div>}
-            {timeLeft !== null && <div>Time Left: {Math.ceil(timeLeft / 1000)} seconds</div>}
-            60 seconds
+        <StyledTimer ref={timerRef}>
+            <StyledTime>{Math.ceil((timeLeft === null ? timerDuration : timeLeft) / 1000)}</StyledTime>
+            seconds
+            {timerSize &&
+                <StyledSVG strokeWidth={strokeWidth} timerSize={timerSize} >
+                    <path
+                        d={svgEllipseArc(timerSize,
+                            timeLeft ? timeLeft * 360 / timerDuration : 359.99999,
+                            strokeWidth)}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"></path>
+                </StyledSVG>
+            }
         </StyledTimer>
     )
 }

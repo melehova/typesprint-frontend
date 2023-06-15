@@ -4,7 +4,7 @@ const initialState = {
     timeLeft: null,
     timerExpired: false,
     timerStarted: false,
-    timerDuration: 10000,
+    timerDuration: 60 * 1000,
 };
 
 const uiSlice = createSlice({
