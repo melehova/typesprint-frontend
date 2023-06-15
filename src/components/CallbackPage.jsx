@@ -3,6 +3,7 @@ import axios from '../axios';
 import { useDispatch } from 'react-redux';
 import { setUserProfile,clearUserProfile } from '../store/userReducer';
 import { useNavigate } from 'react-router-dom';
+import { clearUiSlice } from '../store/uiReducer';
 
 const CallbackPage = () => {
     const dispatch = useDispatch();
@@ -16,6 +17,7 @@ const CallbackPage = () => {
             } catch (error) {
                 if (error.response.status === 401) {
                     dispatch(clearUserProfile());
+                    dispatch(clearUiSlice());
                 }
                 throw new Error('Profile fetch failed');
             } finally {

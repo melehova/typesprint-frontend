@@ -1,32 +1,37 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-const uiSlice = createSlice({
-  name: 'ui',
-  initialState: {
+const initialState = {
     timeLeft: null,
     timerExpired: false,
     timerStarted: false,
-  },
-  reducers: {
-    setTimeLeft: (state, action) => {
-      state.timeLeft = action.payload;
+    timerDuration: 10000,
+};
+
+const uiSlice = createSlice({
+    name: 'ui',
+    initialState,
+    reducers: {
+        setTimeLeft: (state, action) => {
+            state.timeLeft = action.payload;
+        },
+        clearTimeLeft: (state) => {
+            state.timeLeft = null;
+        },
+        setTimerExpired: (state, action) => {
+            state.timerExpired = action.payload;
+        },
+        setTimerStarted: (state, action) => {
+            state.timerStarted = action.payload;
+        },
+        clearUiSlice: () => initialState,
     },
-    clearTimeLeft: (state) => {
-      state.timeLeft = null;
-    },
-    setTimerExpired: (state, action) => {
-      state.timerExpired = action.payload;
-    },
-    setTimerStarted: (state, action) => {
-      state.timerStarted = action.payload;
-    },
-  },
 });
 
 export const {
-  setTimeLeft,
-  clearTimeLeft,
-  setTimerExpired,
-  setTimerStarted,
+    setTimeLeft,
+    clearTimeLeft,
+    setTimerExpired,
+    setTimerStarted,
+    clearUiSlice,
 } = uiSlice.actions;
 export default uiSlice.reducer;

@@ -15,11 +15,7 @@ background: black;
 const Timer = () => {
 
     const dispatch = useDispatch();
-    const timeLeft = useSelector((state) => state.ui.timeLeft);
-    const timerExpired = useSelector((state) => state.ui.timerExpired);
-    const timerStarted = useSelector((state) => state.ui.timerStarted);
-
-    const timerDuration = 5 * 1000;
+    const { timeLeft, timerExpired, timerStarted, timerDuration } = useSelector((state) => state.ui);
 
     useEffect(() => {
         let timerInterval;
@@ -57,7 +53,7 @@ const Timer = () => {
 
     return (
         <StyledTimer>
-            {timerExpired  && timeLeft === null && <div>Time is up!</div>}
+            {timerExpired && timeLeft === null && <div>Time is up!</div>}
             {timeLeft !== null && <div>Time Left: {Math.ceil(timeLeft / 1000)} seconds</div>}
             60 seconds
         </StyledTimer>
