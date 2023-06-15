@@ -19,31 +19,39 @@ const TypingBlock = () => {
 
     const inputRef = useRef(null);
     const dispatch = useDispatch();
-    const timerStarted = useSelector((state) => state.ui.timerStarted);
+    const {timerStarted, timerExpired, timeLeft} = useSelector((state) => state.ui);
+
+    const fetchWords = async () => {
+        try {
+            const { data } = await axios.get('https://random-word-api.vercel.app/api', {
+                params: {
+                    words: 10
+                }
+            });
+            const set = [...new Set(data)];
+            setWords(set);
+            setCurrentWord(set[0]);
+            setTypedWords([]);
+            setTypedPart('');
+            if (inputRef.current) {
+                inputRef.current.innerText = '';
+            }
+        } catch (error) {
+            throw new Error('Fetch words failed');
+        }
+    };
 
     useEffect(() => {
-        const fetchWords = async () => {
-            try {
-                const { data } = await axios.get('https://random-word-api.vercel.app/api', {
-                    params: {
-                        words: 10
-                    }
-                });
-                const set = [...new Set(data)];
-                setWords(set);
-                setCurrentWord(set[0]);
-                setTypedWords([]);
-                if (inputRef.current) {
-                    inputRef.current.innerText = '';
-                }
-            } catch (error) {
-                throw new Error('Fetch words failed');
-            }
-        };
-
         fetchWords();
-
     }, []);
+
+    // when restart timer reset words set
+    useEffect(() => {
+        if (!timerExpired && !timerStarted && timeLeft === null) {
+            fetchWords();
+        }
+    }, [timerStarted, timerExpired, timeLeft]);
+
 
     const handleTypingWord = (e) => {
         const { target, nativeEvent } = e;
@@ -99,9 +107,9 @@ const TypingBlock = () => {
 
         setTypedPart(target.innerText);
 
-        if (!timerStarted) {
+        if (!timerStarted && !timerExpired) {
             dispatch(setTimerStarted(Date.now()));
-          }
+        }
     }
 
     return (
@@ -114,7 +122,7 @@ const TypingBlock = () => {
                     ))}
                 <div id="test-input"
                     tabIndex="1"
-                    contentEditable="true"
+                    contentEditable={!timerExpired}
                     autoComplete="off"
                     autoCorrect="off"
                     autoCapitalize="off"
