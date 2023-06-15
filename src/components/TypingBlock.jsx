@@ -1,7 +1,6 @@
 import axios from 'axios';
 // without credentials
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { useToggle } from '../utils/hooks';
 import { useSelector, useDispatch } from 'react-redux';
 import { StyledTypingBlock } from './styled/TypingBlock';
 
@@ -14,7 +13,7 @@ const TypingBlock = () => {
     const [typedWords, setTypedWords] = useState([]);
     const [typedPart, setTypedPart] = useState('');
     const [currentWord, setCurrentWord] = useState('');
-    const [isCompleted, toggleCompleted] = useToggle(false);
+    const [isCompleted, setCompleted] = useState(false);
     const [isCorrect, setCorrect] = useState(true);
 
     const inputRef = useRef(null);
@@ -33,6 +32,8 @@ const TypingBlock = () => {
             setCurrentWord(set[0]);
             setTypedWords([]);
             setTypedPart('');
+            setCompleted(false);
+            setCorrect(false);
             if (inputRef.current) {
                 inputRef.current.innerText = '';
             }
@@ -72,16 +73,22 @@ const TypingBlock = () => {
                 setWords([... new Set([currentPart.slice(1), ...rest])])
                 if (currentPart.length === 1) {
                     // if the end of the word
-                    toggleCompleted();
+                    setCompleted(true);
                 }
             }
-        } else if (letter.trim() === '' && isCompleted) {
-            // the word is completed (last one is space char)
-            toggleCompleted();
-            target.innerText = '';
-            setTypedWords(prev => [...prev, currentWord]);
-            setCurrentWord(rest[0]);
-            setWords(rest);
+        } else if (letter.trim() === '') {
+            if (isCompleted) {
+                // the word is completed (last one is space char)
+                setCompleted(false);
+                target.innerText = '';
+                setTypedWords(prev => [...prev, currentWord]);
+                setCurrentWord(rest[0]);
+                setWords(rest);
+            } else {
+                // just space or some space char 
+                target.innerText = target.innerText.trim();
+            }
+
         } else if (!nativeEvent.data) {
             // if deleted 
             const deleted = typedPart.slice(target.innerText.length);
