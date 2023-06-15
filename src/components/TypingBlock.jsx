@@ -6,6 +6,7 @@ import { StyledTypingBlock } from './styled/TypingBlock';
 
 import {
     setTimerStarted,
+    resetTimer,
 } from '../store/uiReducer';
 
 const TypingBlock = () => {
@@ -34,6 +35,7 @@ const TypingBlock = () => {
             setTypedPart('');
             setCompleted(false);
             setCorrect(false);
+            dispatch(resetTimer());
             if (inputRef.current) {
                 inputRef.current.innerText = '';
             }
@@ -42,7 +44,7 @@ const TypingBlock = () => {
         } catch (error) {
             throw new Error('Fetch words failed');
         }
-    }, [timerDuration]);
+    }, [timerDuration, dispatch]);
 
     useEffect(() => {
         fetchWords();

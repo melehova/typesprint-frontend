@@ -23,6 +23,13 @@ const uiSlice = createSlice({
         setTimerStarted: (state, action) => {
             state.timerStarted = action.payload;
         },
+        resetTimer: (state) => {
+            const { timeLeft, timerExpired, timerStarted, timerDuration } = initialState;
+            return state = {
+                ...state,
+                timeLeft, timerExpired, timerStarted, timerDuration
+            }
+        },
         clearUiSlice: () => initialState,
     },
 });
@@ -32,6 +39,7 @@ export const {
     clearTimeLeft,
     setTimerExpired,
     setTimerStarted,
+    resetTimer,
     clearUiSlice,
 } = uiSlice.actions;
 export default uiSlice.reducer;
