@@ -6,13 +6,11 @@ import { Link } from 'react-router-dom';
 export const StyledHeader = styled.header`
 display: flex;
 flex-direction: row;
-justify-content: space-evenly;
+justify-content: space-between;
 align-items: center;
-padding: 1rem;
+padding: 1rem 10%;
 
-width: 100%;
 height: 2rem;
-
 background: #FFFFFF;
 
 & button.sign-in {
