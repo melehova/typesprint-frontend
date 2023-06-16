@@ -14,12 +14,16 @@ const statisticsReduser = createSlice({
             state.speedWPM = Math.ceil(words / (timerDuration - timeLeft) * 1000 * 60);
         },
         resetStatistics: () => initialState,
+        setAccuracy: (state, { payload: { correctChars, totalChars } }) => {
+            state.accuracy = Math.ceil(correctChars / totalChars * 100);
+        }
     }
 })
 
 export const {
     setSpeedWPM,
-    resetStatistics
+    resetStatistics,
+    setAccuracy
 } = statisticsReduser.actions
 
 export default statisticsReduser.reducer

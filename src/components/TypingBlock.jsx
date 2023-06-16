@@ -12,6 +12,7 @@ import {
 import {
     setSpeedWPM,
     resetStatistics,
+    setAccuracy
 } from '../store/statisticsReducer'
 
 const TypingBlock = () => {
@@ -21,6 +22,8 @@ const TypingBlock = () => {
     const [currentWord, setCurrentWord] = useState('');
     const [isCompleted, setCompleted] = useState(false);
     const [isCorrect, setCorrect] = useState(true);
+    const [correctChars, setCorrectChars] = useState(1); // init 1 for stats 
+    const [totalChars, setTotalChars] = useState(1); // init 1 for stats 
 
     const inputRef = useRef(null);
     const dispatch = useDispatch();
@@ -78,7 +81,8 @@ const TypingBlock = () => {
             if (typedPart + currentPart === currentWord) {
                 // word is correct
                 setCorrect(true);
-                setWords([... new Set([currentPart.slice(1), ...rest])])
+                setWords([... new Set([currentPart.slice(1), ...rest])]);
+                setCorrectChars(s => s + 1);
                 if (currentPart.length === 1) {
                     // if the end of the word
                     setCompleted(true);
@@ -113,6 +117,8 @@ const TypingBlock = () => {
             // if incorrect typing
             setCorrect(false);
         }
+        setTotalChars(s => s + 1);
+        dispatch(setAccuracy({correctChars, totalChars}));
 
         // move caret to the end of input
         const range = document.createRange();
