@@ -5,14 +5,14 @@ import {
     clearTimeLeft,
     setTimerExpired,
     setTimerStarted,
-} from '../store/uiReducer';
+} from '../store/timerReducer';
 import { StyledTimer, StyledTime, StyledSVG } from './styled/Timer';
 import svgEllipseArc from '../utils/genSvg'
 
 const Timer = () => {
 
     const dispatch = useDispatch();
-    const { timeLeft, /*timerExpired,*/ timerStarted, timerDuration } = useSelector((state) => state.ui);
+    const { timeLeft, /*timerExpired,*/ timerStarted, timerDuration } = useSelector((state) => state.timer);
     const [timerSize, setTimerSize] = useState(null);
     const strokeWidth = 7;
 

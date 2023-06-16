@@ -7,7 +7,7 @@ import { StyledTypingBlock } from './styled/TypingBlock';
 import {
     setTimerStarted,
     resetTimer,
-} from '../store/uiReducer';
+} from '../store/timerReducer';
 
 const TypingBlock = () => {
     const [words, setWords] = useState([]);
@@ -19,7 +19,7 @@ const TypingBlock = () => {
 
     const inputRef = useRef(null);
     const dispatch = useDispatch();
-    const { timerStarted, timerExpired, timeLeft, timerDuration } = useSelector((state) => state.ui);
+    const { timerStarted, timerExpired, timeLeft, timerDuration } = useSelector((state) => state.timer);
 
     const fetchWords = useCallback(async () => {
         try {
@@ -78,20 +78,7 @@ const TypingBlock = () => {
                     setCompleted(true);
                 }
             }
-        } else if (letter.trim() === '') {
-            if (isCompleted) {
-                // the word is completed (last one is space char)
-                setCompleted(false);
-                target.innerText = '';
-                setTypedWords(prev => [...prev, currentWord]);
-                setCurrentWord(rest[0]);
-                setWords(rest);
-            } else {
-                // just space or some space char 
-                target.innerText = target.innerText.trim();
-            }
-
-        } else if (!nativeEvent.data) {
+        }else if (!nativeEvent.data) {
             // if deleted 
             const deleted = typedPart.slice(target.innerText.length);
 
@@ -103,7 +90,19 @@ const TypingBlock = () => {
                 // if deleted and became correct
                 setCorrect(true);
             }
-        } else {
+        } else if (letter.trim() === '') {
+            if (isCompleted) {
+                // the word is completed (last one is space char)
+                setCompleted(false);
+                target.innerText = '';
+                setTypedWords(prev => [...prev, currentWord]);
+                setCurrentWord(rest[0]);
+                setWords(rest);
+            } else if (letter === '\n') {
+                // just space or some space char 
+                target.innerText = target.innerText.trim();
+            }
+        }  else {
             // if incorrect typing
             setCorrect(false);
         }

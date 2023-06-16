@@ -5,7 +5,7 @@ import { useSelector } from 'react-redux';
 import FinishSingle from './FinishSingle';
 
 const StartPage = () => {
-    const timerExpired = useSelector((state) => state.ui.timerExpired);
+    const timerExpired = useSelector((state) => state.timer.timerExpired);
 
    
     return (

@@ -7,8 +7,8 @@ const initialState = {
     timerDuration: 60 * 1000,
 };
 
-const uiSlice = createSlice({
-    name: 'ui',
+const timerSlice = createSlice({
+    name: 'timer',
     initialState,
     reducers: {
         setTimeLeft: (state, action) => {
@@ -30,7 +30,7 @@ const uiSlice = createSlice({
                 timeLeft, timerExpired, timerStarted, timerDuration
             }
         },
-        clearUiSlice: () => initialState,
+        cleartimerSlice: () => initialState,
     },
 });
 
@@ -40,6 +40,6 @@ export const {
     setTimerExpired,
     setTimerStarted,
     resetTimer,
-    clearUiSlice,
-} = uiSlice.actions;
-export default uiSlice.reducer;
+    cleartimerSlice,
+} = timerSlice.actions;
+export default timerSlice.reducer;
