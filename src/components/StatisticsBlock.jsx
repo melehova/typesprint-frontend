@@ -4,7 +4,7 @@ import { StyledWrapper, Property, PropertyBlock } from './styled/StatisticsBlock
 import { symbols } from '../assets/symbols'
 
 const StatisticsBlock = () => {
-    const { speedWPM, accuracy } = useSelector(state => state.statistics);
+    const { speedWPM, accuracy, speedCPM} = useSelector(state => state.statistics);
     const authorized = useSelector(state => state.user.userProfile);
 
     return (
@@ -12,7 +12,7 @@ const StatisticsBlock = () => {
             {authorized &&
                 <PropertyBlock>
                     <Property>
-                        TODO
+                    {speedCPM}
                     </Property>
                     cpm
                 </PropertyBlock>

@@ -1,6 +1,6 @@
 import axios from 'axios';
 // without credentials
-import { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { StyledTypingBlock } from './styled/TypingBlock';
 
@@ -12,10 +12,11 @@ import {
 import {
     setSpeedWPM,
     resetStatistics,
-    setAccuracy
+    setAccuracy,
+    setSpeedCPM
 } from '../store/statisticsReducer'
 
-const TypingBlock = () => {
+const TypingBlock = React.memo(() => {
     const [words, setWords] = useState([]);
     const [typedWords, setTypedWords] = useState([]);
     const [typedPart, setTypedPart] = useState('');
@@ -67,9 +68,8 @@ const TypingBlock = () => {
     }, [timerStarted, timerExpired, timeLeft, fetchWords]);
 
     useEffect(() => {
-        dispatch(setAccuracy({correctChars, totalChars}));
+        dispatch(setAccuracy({ correctChars, totalChars }));
     }, [correctChars, totalChars, dispatch]);
-
 
     const handleTypingWord = (e) => {
         const { target, nativeEvent } = e;
@@ -87,6 +87,7 @@ const TypingBlock = () => {
                 setCorrect(true);
                 setWords([... new Set([currentPart.slice(1), ...rest])]);
                 setCorrectChars(s => s + 1);
+                dispatch(setSpeedCPM({ chars: correctChars + 1, timeLeft, timerDuration }));
                 if (currentPart.length === 1) {
                     // if the end of the word
                     setCompleted(true);
@@ -105,10 +106,11 @@ const TypingBlock = () => {
                 setCorrect(true);
             }
             setCorrectChars(s => s + 1);
+            dispatch(setSpeedCPM({ chars: correctChars + 1, timeLeft, timerDuration }));
         } else if (letter.trim() === '') {
             if (isCompleted) {
                 // the word is completed (last one is space char)
-                dispatch(setSpeedWPM({words: typedWords.length + 1, timeLeft, timerDuration}));
+                dispatch(setSpeedWPM({ words: typedWords.length + 1, timeLeft, timerDuration }));
                 setCompleted(false);
                 target.innerText = '';
                 setTypedWords(prev => [...prev, currentWord]);
@@ -119,7 +121,7 @@ const TypingBlock = () => {
                 // just space or some space char 
                 target.innerText = target.innerText.trim();
             }
-        }  else {
+        } else {
             // if incorrect typing
             setCorrect(false);
         }
@@ -171,6 +173,7 @@ const TypingBlock = () => {
             </div>
         </StyledTypingBlock>
     )
-}
+})
+TypingBlock.displayName = 'TypingBlock'
 
 export default TypingBlock;
