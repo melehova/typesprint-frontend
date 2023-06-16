@@ -1,6 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit';
 import userReducer from './userReducer';
 import timerReducer from './timerReducer';
+import statisticsReducer from './statisticsReducer';
 import storage from 'redux-persist/lib/storage';
 import { combineReducers } from 'redux';
 import {
@@ -20,7 +21,11 @@ const persistConfig = {
     storage,
 };
 
-const reducers = combineReducers({ user: userReducer, timer: timerReducer });
+const reducers = combineReducers({
+    user: userReducer,
+    timer: timerReducer,
+    statistics: statisticsReducer
+});
 const persistedReducer = persistReducer(persistConfig, reducers);
 
 export default configureStore({

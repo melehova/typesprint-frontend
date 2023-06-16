@@ -9,6 +9,11 @@ import {
     resetTimer,
 } from '../store/timerReducer';
 
+import {
+    setSpeedWPM,
+    resetStatistics,
+} from '../store/statisticsReducer'
+
 const TypingBlock = () => {
     const [words, setWords] = useState([]);
     const [typedWords, setTypedWords] = useState([]);
@@ -35,6 +40,7 @@ const TypingBlock = () => {
             setTypedPart('');
             setCompleted(false);
             setCorrect(false);
+            dispatch(resetStatistics());
             dispatch(resetTimer());
             if (inputRef.current) {
                 inputRef.current.innerText = '';
@@ -42,7 +48,7 @@ const TypingBlock = () => {
             inputRef.current.focus();
 
         } catch (error) {
-            throw new Error('Fetch words failed');
+            throw new Error('Fetch words failed', error.message);
         }
     }, [timerDuration, dispatch]);
 
@@ -93,6 +99,7 @@ const TypingBlock = () => {
         } else if (letter.trim() === '') {
             if (isCompleted) {
                 // the word is completed (last one is space char)
+                dispatch(setSpeedWPM({words: typedWords.length + 1, timeLeft, timerDuration}));
                 setCompleted(false);
                 target.innerText = '';
                 setTypedWords(prev => [...prev, currentWord]);

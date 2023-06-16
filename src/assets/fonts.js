@@ -47,3 +47,10 @@ font-weight: 700;
 font-size: 16px;
 line-height: 20px;
 `;
+
+export const propertyFont = `
+font-style: normal;
+font-weight: 700;
+font-size: 36px;
+line-height: 45px;
+`;
