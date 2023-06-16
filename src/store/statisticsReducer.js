@@ -15,7 +15,8 @@ const statisticsReduser = createSlice({
         },
         resetStatistics: () => initialState,
         setAccuracy: (state, { payload: { correctChars, totalChars } }) => {
-            state.accuracy = Math.ceil(correctChars / totalChars * 100);
+            const acc = Math.ceil(correctChars / totalChars * 100);
+            state.accuracy = isNaN(acc) ? 0 : acc;
         }
     }
 })

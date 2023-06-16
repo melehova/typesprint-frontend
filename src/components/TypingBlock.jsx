@@ -22,8 +22,8 @@ const TypingBlock = () => {
     const [currentWord, setCurrentWord] = useState('');
     const [isCompleted, setCompleted] = useState(false);
     const [isCorrect, setCorrect] = useState(true);
-    const [correctChars, setCorrectChars] = useState(1); // init 1 for stats 
-    const [totalChars, setTotalChars] = useState(1); // init 1 for stats 
+    const [correctChars, setCorrectChars] = useState(0);
+    const [totalChars, setTotalChars] = useState(0);
 
     const inputRef = useRef(null);
     const dispatch = useDispatch();
@@ -66,6 +66,10 @@ const TypingBlock = () => {
         }
     }, [timerStarted, timerExpired, timeLeft, fetchWords]);
 
+    useEffect(() => {
+        dispatch(setAccuracy({correctChars, totalChars}));
+    }, [correctChars, totalChars, dispatch]);
+
 
     const handleTypingWord = (e) => {
         const { target, nativeEvent } = e;
@@ -88,7 +92,7 @@ const TypingBlock = () => {
                     setCompleted(true);
                 }
             }
-        }else if (!nativeEvent.data) {
+        } else if (nativeEvent.inputType === 'deleteContentBackward') {
             // if deleted 
             const deleted = typedPart.slice(target.innerText.length);
 
@@ -100,6 +104,7 @@ const TypingBlock = () => {
                 // if deleted and became correct
                 setCorrect(true);
             }
+            setCorrectChars(s => s + 1);
         } else if (letter.trim() === '') {
             if (isCompleted) {
                 // the word is completed (last one is space char)
@@ -109,7 +114,8 @@ const TypingBlock = () => {
                 setTypedWords(prev => [...prev, currentWord]);
                 setCurrentWord(rest[0]);
                 setWords(rest);
-            } else if (letter === '\n') {
+                setCorrectChars(s => s + 1);
+            } else {
                 // just space or some space char 
                 target.innerText = target.innerText.trim();
             }
@@ -118,7 +124,6 @@ const TypingBlock = () => {
             setCorrect(false);
         }
         setTotalChars(s => s + 1);
-        dispatch(setAccuracy({correctChars, totalChars}));
 
         // move caret to the end of input
         const range = document.createRange();
