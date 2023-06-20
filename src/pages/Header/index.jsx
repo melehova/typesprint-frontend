@@ -1,7 +1,7 @@
 import { useSelector } from 'react-redux';
 import { Fragment, useState } from 'react';
-import { StyledLink, StyledHeader, Logo, NavUl, Profile } from './styled/Header';
-import { userProfileSelector } from '../store/user/selectors';
+import { StyledLink, StyledHeader, Logo, NavUl, Profile } from './styled';
+import { userProfileSelector } from '../../store/user/selectors';
 
 const Header = () => {
     const handleSignIn = async () => {

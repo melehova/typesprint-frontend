@@ -2,7 +2,7 @@ import styled from 'styled-components';
 import { useDispatch } from 'react-redux';
 import {
     setTimerExpired,
-} from '../store/timer/slice';
+} from '../../store/timer/slice';
 const StyledFinishSingle = styled.div`
 background: black;
 `;

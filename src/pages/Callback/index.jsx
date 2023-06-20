@@ -1,12 +1,12 @@
 import { useEffect } from 'react';
-import axios from '../axios';
+import axios from '../../axios';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 
-import { setUserProfile,clearUserProfile } from '../store/user/slice';
-import { clearTimerSlice } from '../store/timer/slice';
+import { setUserProfile,clearUserProfile } from '../../store/user/slice';
+import { clearTimerSlice } from '../../store/timer/slice';
 
-const CallbackPage = () => {
+const Callback = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
@@ -37,4 +37,4 @@ const CallbackPage = () => {
     );
 };
 
-export default CallbackPage;
+export default Callback;

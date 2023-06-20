@@ -2,20 +2,20 @@ import axios from 'axios';
 // without credentials
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { StyledTypingBlock } from './styled/TypingBlock';
+import { StyledTypingBlock } from './styled';
 
 import {
     setTimerStarted,
     resetTimer,
-} from '../store/timer/slice';
+} from '../../store/timer/slice';
 
 import {
     setSpeedWPM,
     resetStatistics,
     setAccuracy,
     setSpeedCPM
-} from '../store/statistics/slice'
-import { timerSelector } from '../store/timer/selectors';
+} from '../../store/statistics/slice'
+import { timerSelector } from '../../store/timer/selectors';
 
 const TypingBlock = React.memo(() => {
     const [words, setWords] = useState([]);

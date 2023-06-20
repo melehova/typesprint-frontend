@@ -5,10 +5,10 @@ import {
     clearTimeLeft,
     setTimerExpired,
     setTimerStarted,
-} from '../store/timer/slice';
-import { StyledTimer, StyledTime, StyledSVG } from './styled/Timer';
-import svgEllipseArc from '../utils/genSvg'
-import { timerSelector } from '../store/timer/selectors';
+} from '../../store/timer/slice';
+import { StyledTimer, StyledTime, StyledSVG } from './styled';
+import svgEllipseArc from '../../utils/genSvg'
+import { timerSelector } from '../../store/timer/selectors';
 
 const Timer = () => {
 

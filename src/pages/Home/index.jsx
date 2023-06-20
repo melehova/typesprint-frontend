@@ -1,12 +1,12 @@
-import TypingBlock from './TypingBlock';
-import { Page, H1, H2 } from './styled/StartPage';
+import TypingBlock from '../../components/TypingBlock';
+import { Page, H1, H2 } from './styled';
 import { useSelector } from 'react-redux';
-import FinishSingle from './FinishSingle';
-import StatisticsBlock from './StatisticsBlock'
-import { timerExpiredSelector } from '../store/timer/selectors';
-import { userProfileSelector } from '../store/user/selectors';
+import FinishSingle from '../../modal/FinishSingle';
+import StatisticsBlock from '../../components/StatisticsBlock'
+import { timerExpiredSelector } from '../../store/timer/selectors';
+import { userProfileSelector } from '../../store/user/selectors';
 
-const StartPage = () => {
+const Home = () => {
     const timerExpired = useSelector(timerExpiredSelector);
     const authorized = useSelector(userProfileSelector);
 
@@ -27,4 +27,4 @@ const StartPage = () => {
     );
 };
 
-export default StartPage;
+export default Home;
