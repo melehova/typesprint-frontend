@@ -1,6 +1,6 @@
 import { useSelector } from 'react-redux';
 import { Fragment, useState } from 'react';
-import { StyledLink, StyledHeader, Logo, NavUl, Profile } from './styled';
+import { StyledLink, StyledHeader, Logo, NavUl, Profile, SignIn, StyledName, StyledImg, StyledUl, SignOut } from './styled';
 import { userProfileSelector } from '../../store/user/selectors';
 
 const Header = () => {
@@ -38,18 +38,18 @@ const Header = () => {
                         </NavUl>
                     </nav>
                     <Profile onClick={toggleDropdownHandler}>
-                        <div className='name'>{name}</div>
-                        <img src={photo} />
+                        <StyledName>{name}</StyledName>
+                        <StyledImg src={photo} />
                         {dropdown &&
-                            <ul>
+                            <StyledUl>
                                 <li>
-                                    <button onClick={handleSignOut}>Sign Out</button>
+                                    <SignOut onClick={handleSignOut}>Sign Out</SignOut>
                                 </li>
-                            </ul>
+                            </StyledUl>
                         }
                     </Profile>
                 </Fragment> :
-                <button className='sign-in' onClick={handleSignIn}>Sign In</button>
+                <SignIn onClick={handleSignIn}>Sign In</SignIn>
             }
 
         </StyledHeader>

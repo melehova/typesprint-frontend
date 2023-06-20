@@ -2,7 +2,7 @@ import axios from 'axios';
 // without credentials
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { StyledTypingBlock } from './styled';
+import { StyledTypingBlock, TypedWords, TypedWord, Words, Word, TestInput } from './styled';
 
 import {
     setTimerStarted,
@@ -146,12 +146,12 @@ const TypingBlock = React.memo(() => {
     return (
         <StyledTypingBlock>
 
-            <div className='typed-words'>
+            <TypedWords>
                 {typedWords &&
                     typedWords.map(w => (
-                        <span key={w} className='typed-word'>{w}</span>
+                        <TypedWord key={w}>{w}</TypedWord>
                     ))}
-                <div id="test-input"
+                <TestInput
                     tabIndex="1"
                     contentEditable={!timerExpired}
                     autoComplete="off"
@@ -163,15 +163,15 @@ const TypingBlock = React.memo(() => {
                     suppressContentEditableWarning={true}
                     style={{ textDecoration: isCorrect ? 'none' : 'line-through' }}
                 >
-                </div>
-            </div>
+                </TestInput>
+            </TypedWords>
 
-            <div className='words'>
+            <Words>
                 {words &&
                     words.map(w => (
-                        <span key={w} className='word'>{w}</span>
+                        <Word key={w}>{w}</Word>
                     ))}
-            </div>
+            </Words>
         </StyledTypingBlock>
     )
 })

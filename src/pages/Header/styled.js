@@ -2,6 +2,7 @@ import styled from 'styled-components';
 import { colors } from '../../assets/colors';
 import { buttonFont, logoFont } from '../../assets/fonts';
 import { Link } from 'react-router-dom';
+import { basicShadow } from '../../assets/shadows';
 
 export const StyledHeader = styled.header`
 display: flex;
@@ -12,18 +13,18 @@ padding: 1rem 10%;
 
 height: 2rem;
 background: #FFFFFF;
+`;
 
-& button.sign-in {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    padding: 0.5rem 1rem;
+export const SignIn = styled.button`
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+padding: 0.5rem 1rem;
 
-    background: ${colors.primary};
-    border-radius: 10px;
-    ${buttonFont}
-}
+background: ${colors.primary};
+border-radius: 10px;
+${buttonFont}
 `;
 
 export const Logo = styled.div`
@@ -68,49 +69,45 @@ border-radius: 10px;
 height: 100%;
 position: relative;
 cursor: pointer;
+`;
 
-& .name {
-    padding: 0.5rem 1rem;
-    border-radius: 10px;
-    ${buttonFont}
-    color: ${colors.primary};
-}
+export const StyledName = styled.div`
+padding: 0.5rem 1rem;
+border-radius: 10px;
+${buttonFont}
+color: ${colors.primary};
+`;
 
-& img {
-    height: 150%;
-    border-radius: 10px;
-}
+export const StyledImg = styled.img`
+height: 150%;
+border-radius: 10px;
+`;
 
-& .profile-dropdown {
-    color: ${colors.black};
-}
+export const StyledUl = styled.ul`
+display: flex;
+flex-direction: row;
+align-items: flex-start;
+padding: 0.5rem;
+gap: 10px;
 
-& ul {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    padding: 0.5rem;
-    gap: 10px;
-    
-    position: absolute;
-    right: 0;
-    top: 100%;
-    
-    background: #FFFFFF;
-   
-    box-shadow: 0px 0px 100px rgba(0, 0, 0, 0.2);
-    border-radius: 10px;
-}
+position: absolute;
+right: 0;
+top: 100%;
 
-& button {
-    padding: 0.5rem 1rem;
-    ${buttonFont}
-    background: transparent;
-    border-radius: 10px;
-    color: ${colors.danger};
+background: #FFFFFF;
 
-    &:hover {
-        background: ${colors.white};
-    }
+${basicShadow}
+border-radius: 10px;
+`;
+
+export const SignOut = styled.button`
+padding: 0.5rem 1rem;
+${buttonFont}
+background: transparent;
+border-radius: 10px;
+color: ${colors.danger};
+
+&:hover {
+    background: ${colors.white};
 }
 `;

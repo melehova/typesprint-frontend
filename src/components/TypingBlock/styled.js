@@ -19,38 +19,40 @@ overflow: hidden;
 
 ${basicShadow}
 border-radius: 25px;
+`;
 
-& .words, .typed-words {
-    display: flex;
-    width: 50%;
-    justify-content: left;
-    gap: 1ch;
-    & .word {
-        ${typingFont}
-        color: ${colors.black};
-        white-space: nowrap;
-    }
-}
+export const Words = styled.div`
+display: flex;
+width: 50%;
+justify-content: left;
+gap: 1ch;
+`;
 
-& .typed-words {
-    justify-content: right;
+export const Word = styled.span`
+${typingFont}
+color: ${colors.black};
+white-space: nowrap;
+`;
 
-    & .typed-word {
-        ${typingFont}
-        color: ${colors.black}99;
-        white-space: nowrap;
-    }
-    & #test-input {
-        caret-color:black;
-        padding-left: 0.25em;
-        display: inline-block;
-        text-align: right;
-        width: fit-content;
-        ${typingFont}
-        white-space: nowrap;
-        color: ${colors.primary};
-        outline: none;
-        border: none;
-    }
-}
+export const TypedWords = styled(Words)`
+justify-content: right;
+`;
+
+export const TypedWord = styled(Word)`
+${typingFont}
+color: ${colors.black}99;
+white-space: nowrap;
+`;
+
+export const TestInput = styled.div`
+caret-color: ${colors.black};
+padding-left: 0.25em;
+display: inline-block;
+text-align: right;
+width: fit-content;
+${typingFont}
+white-space: nowrap;
+color: ${colors.primary};
+outline: none;
+border: none;
 `;
