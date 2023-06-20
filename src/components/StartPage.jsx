@@ -6,15 +6,21 @@ import StatisticsBlock from './StatisticsBlock'
 
 const StartPage = () => {
     const timerExpired = useSelector((state) => state.timer.timerExpired);
+    const authorized = useSelector(state => state.user.userProfile);
 
-   
+
     return (
         <Page>
-            <H1>Log in. Type. Conquer!</H1>
-            <H2>Compete with your friends, track more stats, and top the leaderboard.</H2>
+            <H1>{authorized ?
+                'Test your typing skills' :
+                'Log in.Type.Conquer!'
+            }</H1>
+            {!authorized &&
+                <H2>Compete with your friends, track more stats, and top the leaderboard.</H2>
+            }
             <TypingBlock />
             <StatisticsBlock />
-            {timerExpired && <FinishSingle/>}
+            {timerExpired && <FinishSingle />}
 
         </Page>
     );
