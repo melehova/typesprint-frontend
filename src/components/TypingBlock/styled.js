@@ -1,24 +1,11 @@
 import styled from 'styled-components';
 import { colors } from '../../assets/colors';
 import { typingFont } from '../../assets/fonts';
-import { basicShadow } from '../../assets/shadows';
+import { Board } from '../styled';
 
-export const StyledTypingBlock = styled.div`
-display: flex;
-flex-direction: row;
-justify-content: center;
-align-items: center;
-padding: 2rem 0;
-isolation: isolate;
-
-max-width: 1200px;
-width: 100%;
-background: #FFFFFF;
+export const StyledTypingBlock = styled(Board)`
 margin: 1rem;
 overflow: hidden;
-
-${basicShadow}
-border-radius: 25px;
 `;
 
 export const Words = styled.div`
