@@ -7,14 +7,15 @@ import { StyledTypingBlock } from './styled/TypingBlock';
 import {
     setTimerStarted,
     resetTimer,
-} from '../store/timerReducer';
+} from '../store/timer/slice';
 
 import {
     setSpeedWPM,
     resetStatistics,
     setAccuracy,
     setSpeedCPM
-} from '../store/statisticsReducer'
+} from '../store/statistics/slice'
+import { timerSelector } from '../store/timer/selectors';
 
 const TypingBlock = React.memo(() => {
     const [words, setWords] = useState([]);
@@ -28,7 +29,7 @@ const TypingBlock = React.memo(() => {
 
     const inputRef = useRef(null);
     const dispatch = useDispatch();
-    const { timerStarted, timerExpired, timeLeft, timerDuration } = useSelector((state) => state.timer);
+    const { timerStarted, timerExpired, timeLeft, timerDuration } = useSelector(timerSelector);
 
     const fetchWords = useCallback(async () => {
         try {

@@ -1,7 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit';
-import userReducer from './userReducer';
-import timerReducer from './timerReducer';
-import statisticsReducer from './statisticsReducer';
+import userReducer from './user/slice';
+import timerReducer from './timer/slice';
+import statisticsReducer from './statistics/slice';
 import storage from 'redux-persist/lib/storage';
 import { combineReducers } from 'redux';
 import {
@@ -13,8 +13,6 @@ import {
     PURGE,
     REGISTER,
 } from 'redux-persist';
-// import roomReducer from './reducers/roomReducer';
-// import competitionReducer from './reducers/competitionReducer';
 
 const persistConfig = {
     key: 'main',

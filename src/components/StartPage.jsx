@@ -3,11 +3,12 @@ import { Page, H1, H2 } from './styled/StartPage';
 import { useSelector } from 'react-redux';
 import FinishSingle from './FinishSingle';
 import StatisticsBlock from './StatisticsBlock'
+import { timerExpiredSelector } from '../store/timer/selectors';
+import { userProfileSelector } from '../store/user/selectors';
 
 const StartPage = () => {
-    const timerExpired = useSelector((state) => state.timer.timerExpired);
-    const authorized = useSelector(state => state.user.userProfile);
-
+    const timerExpired = useSelector(timerExpiredSelector);
+    const authorized = useSelector(userProfileSelector);
 
     return (
         <Page>

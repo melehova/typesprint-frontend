@@ -1,9 +1,10 @@
 import { useEffect } from 'react';
 import axios from '../axios';
 import { useDispatch } from 'react-redux';
-import { setUserProfile,clearUserProfile } from '../store/userReducer';
 import { useNavigate } from 'react-router-dom';
-import { clearTimerSlice } from '../store/timerReducer';
+
+import { setUserProfile,clearUserProfile } from '../store/user/slice';
+import { clearTimerSlice } from '../store/timer/slice';
 
 const CallbackPage = () => {
     const dispatch = useDispatch();

@@ -5,14 +5,15 @@ import {
     clearTimeLeft,
     setTimerExpired,
     setTimerStarted,
-} from '../store/timerReducer';
+} from '../store/timer/slice';
 import { StyledTimer, StyledTime, StyledSVG } from './styled/Timer';
 import svgEllipseArc from '../utils/genSvg'
+import { timerSelector } from '../store/timer/selectors';
 
 const Timer = () => {
 
     const dispatch = useDispatch();
-    const { timeLeft, /*timerExpired,*/ timerStarted, timerDuration } = useSelector((state) => state.timer);
+    const { timeLeft, /*timerExpired,*/ timerStarted, timerDuration } = useSelector(timerSelector);
     const [timerSize, setTimerSize] = useState(null);
     const strokeWidth = 7;
 
@@ -28,22 +29,16 @@ const Timer = () => {
         let timerInterval;
 
         if (timerStarted) {
-            // Calculate the initial time left
             const initialTimeLeft = Math.max(timerDuration - (Date.now() - timerStarted), 0);
 
-            // Update the timeLeft in the store
             dispatch(setTimeLeft(initialTimeLeft));
 
-            // Start the interval to update timeLeft every second
             timerInterval = setInterval(() => {
                 const remainingTime = Math.max(timerDuration - (Date.now() - timerStarted), 0);
 
-                // Update the timeLeft in the store
                 dispatch(setTimeLeft(remainingTime));
 
-                // Check if the time has expired
                 if (remainingTime === 0) {
-                    // Time is up, perform necessary actions
                     dispatch(setTimerExpired(true));
                     dispatch(clearTimeLeft());
                     dispatch(setTimerStarted(false));
@@ -52,7 +47,6 @@ const Timer = () => {
             }, timerDuration / 1000);
         }
 
-        // Clean up the interval when the component unmounts or the timer is cleared
         return () => {
             clearInterval(timerInterval);
         };

@@ -1,6 +1,7 @@
 import { useSelector } from 'react-redux';
 import { Fragment, useState } from 'react';
 import { StyledLink, StyledHeader, Logo, NavUl, Profile } from './styled/Header';
+import { userProfileSelector } from '../store/user/selectors';
 
 const Header = () => {
     const handleSignIn = async () => {
@@ -10,7 +11,7 @@ const Header = () => {
     const handleSignOut = async () => {
         window.location.href = 'http://localhost:8080/api/logout'
     }
-    const authorized = useSelector(state => state.user.userProfile);
+    const authorized = useSelector(userProfileSelector);
     const { name, photo } = authorized || {};
     const [dropdown, toggleDropdown] = useState(false);
 

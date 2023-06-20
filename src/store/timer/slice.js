@@ -7,7 +7,7 @@ const initialState = {
     timerDuration: 60 * 1000,
 };
 
-const timerSlice = createSlice({
+export const timerSlice = createSlice({
     name: 'timer',
     initialState,
     reducers: {

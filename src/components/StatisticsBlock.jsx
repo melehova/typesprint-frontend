@@ -2,10 +2,12 @@ import { useSelector } from 'react-redux';
 import Timer from './Timer';
 import { StyledWrapper, Property, PropertyBlock } from './styled/StatisticsBlock';
 import { symbols } from '../assets/symbols'
+import { userProfileSelector } from '../store/user/selectors';
+import { statisticsSelector } from '../store/statistics/selectors';
 
 const StatisticsBlock = () => {
-    const { speedWPM, accuracy, speedCPM} = useSelector(state => state.statistics);
-    const authorized = useSelector(state => state.user.userProfile);
+    const { speedWPM, accuracy, speedCPM} = useSelector(statisticsSelector);
+    const authorized = useSelector(userProfileSelector);
 
     return (
         <StyledWrapper>

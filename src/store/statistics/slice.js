@@ -6,7 +6,7 @@ const initialState = {
     accuracy: 0
 };
 
-const statisticsReduser = createSlice({
+export const statisticsSlice = createSlice({
     name: 'statistics',
     initialState,
     reducers: {
@@ -29,6 +29,6 @@ export const {
     setSpeedCPM,
     resetStatistics,
     setAccuracy
-} = statisticsReduser.actions
+} = statisticsSlice.actions
 
-export default statisticsReduser.reducer
+export default statisticsSlice.reducer
