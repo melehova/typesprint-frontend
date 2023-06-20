@@ -29,8 +29,11 @@ const Header = () => {
                             <li>
                                 <StyledLink to="/">Home</StyledLink>
                             </li>
-                            <li>
+                            {/* <li>
                                 <StyledLink to="/room">Chat Room</StyledLink>
+                            </li> */}
+                            <li>
+                                <StyledLink to="/room">Room</StyledLink>
                             </li>
                         </NavUl>
                     </nav>

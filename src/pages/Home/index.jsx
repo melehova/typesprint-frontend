@@ -1,8 +1,11 @@
-import TypingBlock from '../../components/TypingBlock';
-import { Page, H1, H2 } from './styled';
 import { useSelector } from 'react-redux';
+
+import TypingBlock from '../../components/TypingBlock';
+import { H1, H2 } from './styled';
+import { Page } from '../../components/styled';
 import FinishSingle from '../../modal/FinishSingle';
 import StatisticsBlock from '../../components/StatisticsBlock'
+
 import { timerExpiredSelector } from '../../store/timer/selectors';
 import { userProfileSelector } from '../../store/user/selectors';
 
