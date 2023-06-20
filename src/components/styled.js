@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { subSloganFont } from "../assets/fonts";
+import { subSloganFont, sloganFont } from "../assets/fonts";
 import { colors } from "../assets/colors";
 import { basicShadow } from "../assets/shadows";
 
@@ -26,4 +26,15 @@ background: #FFFFFF;
 export const H2 = styled.h2`
 ${subSloganFont}
 color: ${colors.black};
+`;
+
+export const H1 = styled.h1`
+${sloganFont}
+color: ${colors.primary};
+`;
+
+export const ErrorH1 = styled(H1)`
+color: ${colors.black};
+font-size: x-large;
+
 `;

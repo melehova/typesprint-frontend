@@ -1,8 +1,7 @@
 import { useSelector } from 'react-redux';
 
 import TypingBlock from '../../components/TypingBlock';
-import { H1 } from './styled';
-import { H2 } from '../../components/styled';
+import { H1, H2 } from '../../components/styled';
 import { Page } from '../../components/styled';
 import FinishSingle from '../../modal/FinishSingle';
 import StatisticsBlock from '../../components/StatisticsBlock'
