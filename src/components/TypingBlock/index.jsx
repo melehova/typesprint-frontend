@@ -33,7 +33,7 @@ const TypingBlock = React.memo(() => {
 
     const fetchWords = useCallback(async () => {
         try {
-            const { data } = await axios.get('https://random-word-api.vercel.app/api', {
+            const { data } = await axios.get(import.meta.env.VITE_WORDS_API_URL, {
                 params: {
                     words: timerDuration / 1000 * 5
                 }
@@ -53,6 +53,7 @@ const TypingBlock = React.memo(() => {
             inputRef.current.focus();
 
         } catch (error) {
+            console.error(error);
             throw new Error('Fetch words failed', error.message);
         }
     }, [timerDuration, dispatch]);

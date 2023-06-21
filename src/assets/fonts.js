@@ -54,3 +54,17 @@ font-weight: 700;
 font-size: 36px;
 line-height: 45px;
 `;
+
+export const h2Font = `
+ont-style: normal;
+font-weight: 700;
+font-size: 20px;
+line-height: 25px;
+`;
+
+export const notificationFont = `
+font-style: normal;
+font-weight: 300;
+font-size: 16px;
+line-height: 20px;
+`;

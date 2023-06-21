@@ -1,10 +1,14 @@
 import { useEffect } from 'react';
-import axios from '../../axios';
+import axios from '../../services/axios';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
+import { H3 } from '../../components/styled';
 
 import { setUserProfile,clearUserProfile } from '../../store/user/slice';
-import { clearTimerSlice } from '../../store/timer/slice';
+import { resetTimer } from '../../store/timer/slice';
+import { resetStatistics } from '../../store/statistics/slice';
+import { clearRoom } from '../../store/room/slice';
+import { clearNotifications } from '../../store/notifications/slice';
 
 const Callback = () => {
     const dispatch = useDispatch();
@@ -18,7 +22,11 @@ const Callback = () => {
             } catch (error) {
                 if (error.response.status === 401) {
                     dispatch(clearUserProfile());
-                    dispatch(clearTimerSlice());
+                    dispatch(resetTimer());
+                    dispatch(resetStatistics());
+                    dispatch(clearRoom());
+                    dispatch(clearNotifications());
+
                 }
                 throw new Error('Profile fetch failed');
             } finally {
@@ -31,7 +39,7 @@ const Callback = () => {
 
     return (
         <div>
-            <h2>Callback Page</h2>
+            <H3>Callback Page</H3>
             {/* Render the rest of the page */}
         </div>
     );

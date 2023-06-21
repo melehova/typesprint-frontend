@@ -23,14 +23,7 @@ export const timerSlice = createSlice({
         setTimerStarted: (state, action) => {
             state.timerStarted = action.payload;
         },
-        resetTimer: (state) => {
-            const { timeLeft, timerExpired, timerStarted, timerDuration } = initialState;
-            return state = {
-                ...state,
-                timeLeft, timerExpired, timerStarted, timerDuration
-            }
-        },
-        clearTimerSlice: () => initialState,
+        resetTimer: () => initialState,
     },
 });
 
@@ -40,6 +33,5 @@ export const {
     setTimerExpired,
     setTimerStarted,
     resetTimer,
-    clearTimerSlice,
 } = timerSlice.actions;
 export default timerSlice.reducer;

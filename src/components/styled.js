@@ -1,7 +1,8 @@
 import styled from "styled-components";
-import { subSloganFont, sloganFont } from "../assets/fonts";
+import { subSloganFont, sloganFont, h2Font } from "../assets/fonts";
 import { colors } from "../assets/colors";
 import { basicShadow } from "../assets/shadows";
+import { borderRadius } from "../assets/borderRadius";
 
 export const Page = styled.div`
 padding: auto 0;
@@ -17,13 +18,13 @@ justify-content: center;
 align-items: center;
 padding: 2rem 0;
 ${basicShadow}
-border-radius: 25px;
+${borderRadius}
 max-width: 1200px;
 width: 100%;
 background: #FFFFFF;
 `;
 
-export const H2 = styled.h2`
+export const H3 = styled.h3`
 ${subSloganFont}
 color: ${colors.black};
 `;
@@ -31,6 +32,11 @@ color: ${colors.black};
 export const H1 = styled.h1`
 ${sloganFont}
 color: ${colors.primary};
+`;
+
+export const H2 = styled.h2`
+${h2Font}
+color: ${colors.black};
 `;
 
 export const ErrorH1 = styled(H1)`

@@ -1,5 +1,5 @@
 import { sliceSelector } from "../../utils/redux/slices";
- import { timerSlice } from "./slice";
+import { timerSlice } from "./slice";
 
 export const timerSelector = sliceSelector(timerSlice);
 

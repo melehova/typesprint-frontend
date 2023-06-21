@@ -4,18 +4,25 @@ import Chat from './components/Chat';
 import Header from './pages/Header';
 import Callback from './pages/Callback';
 import './App.css'
+import CreateRoom from './pages/CreateRoom';
 import Room from './pages/Room';
+import NotificationsBlock from './components/NotificationsBlock';
 
 const App = () => {
+
+
     return (
         <Router>
             <Header />
             <Routes>
                 <Route path='/' element={<Home />} />
                 <Route path='/callback' element={<Callback />} />
-                <Route path='/room' element={<Room />} />
+                <Route path='/room' element={<CreateRoom />} />
+                <Route path='/room/u' element={<Room />} />
                 <Route path='/chat' element={<Chat />} />
             </Routes>
+
+            <NotificationsBlock />
         </Router>
     );
 };

@@ -1,7 +1,7 @@
 import { useSelector } from 'react-redux';
 
 import TypingBlock from '../../components/TypingBlock';
-import { H1, H2 } from '../../components/styled';
+import { H1, H3 } from '../../components/styled';
 import { Page } from '../../components/styled';
 import FinishSingle from '../../modal/FinishSingle';
 import StatisticsBlock from '../../components/StatisticsBlock'
@@ -20,7 +20,7 @@ const Home = () => {
                 'Log in.Type.Conquer!'
             }</H1>
             {!authorized &&
-                <H2>Compete with your friends, track more stats, and top the leaderboard.</H2>
+                <H3>Compete with your friends, track more stats, and top the leaderboard.</H3>
             }
             <TypingBlock />
             <StatisticsBlock />

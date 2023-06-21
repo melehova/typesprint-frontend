@@ -1,7 +1,10 @@
 import styled from 'styled-components';
-import { buttonFont } from '../../assets/fonts';
+import { buttonFont, plainFont } from '../../assets/fonts';
 import { colors } from '../../assets/colors';
 import { Board } from '../../components/styled';
+import { borderRadius } from '../../assets/borderRadius';
+
+import CopyAllIcon from '@mui/icons-material/CopyAll';
 
 export const StyledButton = styled.button`
 display: flex;
@@ -18,9 +21,38 @@ border-radius: 10px;
 `;
 
 export const StyledRoomBlock = styled(Board)`
-padding: 2rem 4rem; 
+padding: 2rem 3rem; 
 margin: 5rem;
 width: 70%;
 justify-content: space-between;
-gap: 1rem;
+align-items: start;
+flex-direction: column;
+gap: 0.5rem;
+`;
+
+export const StyledRowBlock = styled.div`
+display: flex;
+flex-direction: row;
+justify-content: space-between;
+align-items: center;
+padding: 1rem;
+gap: 0.2rem;
+align-self: stretch;
+
+background: ${colors.white};
+${borderRadius}
+`;
+
+export const StyledUrl = styled.span`
+${plainFont}
+color: ${colors.black};
+`;
+
+export const StyledCopyIcon = styled(CopyAllIcon)`
+color: ${colors.black};
+cursor: pointer;
+
+&:hover {
+    color: ${colors.primary};
+}
 `;

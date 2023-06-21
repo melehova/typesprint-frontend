@@ -1,0 +1,8 @@
+import { sliceSelector } from "../../utils/redux/slices";
+import { roomSlice } from "./slice";
+
+export const roomSelector = sliceSelector(roomSlice);
+
+export const roomIdSelector = (state) => roomSelector(state).id;
+
+export const roomCreatedSelector = (state) => roomSelector(state).created;
