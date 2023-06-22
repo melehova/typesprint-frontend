@@ -1,5 +1,5 @@
 import { Page } from '../../components/styled'
-import { StyledRoomBlock, StyledRowBlock, StyledUrl, StyledCopyIcon } from './styled'
+import { StyledRoomBlock, StyledRowBlock, StyledUrl, StyledCopyIcon, StyledDangerButton } from './styled'
 import { H2 } from '../../components/styled'
 
 import { useDispatch, useSelector } from 'react-redux';
@@ -12,7 +12,7 @@ import { addNotificationWithTimeout } from '../../store/notifications/thunk';
 
 import { socket } from '../../services/socket';
 import { Fragment } from 'react';
-import { setRoom } from '../../store/room/slice';
+import { setRoom,clearRoom } from '../../store/room/slice';
 
 const Room = () => {
     const authorized = useSelector(userProfileSelector);
@@ -36,6 +36,10 @@ const Room = () => {
             })
     }
 
+    const handleLeaveRoom = () => {
+        dispatch(clearRoom());
+    }
+
     useEffect(() => {
         setUrl([baseUrl, roomId].join('/'));
     }, [roomId, setUrl, baseUrl]);
@@ -53,8 +57,7 @@ const Room = () => {
             socket.emit('joinRoom', roomId || paramRoomId);
         }
 
-        const onRoomJoined = (roomInfo) => {
-            console.log('room joined');
+        const onRoomMemberUpdate = (roomInfo) => {
             dispatch(setRoom(roomInfo));
         }
 
@@ -72,13 +75,13 @@ const Room = () => {
         }
 
         socket.on('connect', onConnect);
-        socket.on('roomJoined', onRoomJoined);
+        socket.on('roomMembersUpdate', onRoomMemberUpdate);
         socket.on('authError', onAuthError);
         socket.on('invalidRoom', onInvalidRoom);
 
         return () => {
             socket.off('connect', onConnect);
-            socket.off('roomJoined', onRoomJoined);
+            socket.off('roomMembersUpdate', onRoomMemberUpdate);
             socket.off('authError', onAuthError);
 
         }
@@ -96,7 +99,7 @@ const Room = () => {
             navigate('/login');
             dispatch(addNotificationWithTimeout({ type: 'info', message: 'Sign in to be able to join rooms' }));
         }
-    }, []);
+    }, [authorized, dispatch, navigate, paramRoomId, roomId]);
 
 
     return (
@@ -118,6 +121,7 @@ const Room = () => {
                         </ul>
                     </Fragment>
                 }
+                <StyledDangerButton onClick={handleLeaveRoom}>Leave Room</StyledDangerButton>
 
             </StyledRoomBlock>
         </Page>

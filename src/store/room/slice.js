@@ -20,12 +20,13 @@ export const roomSlice = createSlice({
             state.members.push(id);
         },
         setMembers: (state, { payload: members }) => {
-            state.members = members;
+            state.members = Object.values(members);
         },
-        setRoom: (state, { payload }) => {
+        setRoom: (state, { payload: {members, ...rest} }) => {
             return {
                 ...state,
-                ...payload
+                members: Object.values(members),
+                ...rest
             };
         }
     },
