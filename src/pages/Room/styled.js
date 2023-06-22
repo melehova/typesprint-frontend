@@ -46,6 +46,10 @@ ${borderRadius}
 export const StyledUrl = styled.span`
 ${plainFont}
 color: ${colors.black};
+
+overflow: hidden;
+text-wrap: nowrap;
+text-overflow: ellipsis;
 `;
 
 export const StyledCopyIcon = styled(CopyAllIcon)`

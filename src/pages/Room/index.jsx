@@ -1,25 +1,32 @@
 import { Page } from '../../components/styled'
 import { StyledRoomBlock, StyledRowBlock, StyledUrl, StyledCopyIcon } from './styled'
-import { ErrorH1, H2, H3 } from '../../components/styled'
+import { H2 } from '../../components/styled'
 
 import { useDispatch, useSelector } from 'react-redux';
 import { userProfileSelector } from '../../store/user/selectors';
-import { roomIdSelector } from '../../store/room/selectors';
+import { roomIdSelector, roomMembersSelector } from '../../store/room/selectors';
 import { useState } from 'react';
 import { useEffect } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate, useParams } from 'react-router-dom';
 import { addNotificationWithTimeout } from '../../store/notifications/thunk';
+
+import { socket } from '../../services/socket';
+import { Fragment } from 'react';
+import { setRoom } from '../../store/room/slice';
 
 const Room = () => {
     const authorized = useSelector(userProfileSelector);
     const roomId = useSelector(roomIdSelector);
+    const paramRoomId = useParams().roomId;
+    const roomMembers = useSelector(roomMembersSelector);
+
     const baseUrl = window.location.href.split('/').slice(0, -1).join('/');
     const [url, setUrl] = useState('');
 
     const dispatch = useDispatch();
 
     const handleCopyLink = () => {
-        navigator.clipboard.writeText(baseUrl)
+        navigator.clipboard.writeText(url)
             .then(() => {
                 dispatch(addNotificationWithTimeout({ type: 'success', message: 'Link copied to clipboard!' }));
             })
@@ -32,25 +39,80 @@ const Room = () => {
         setUrl([baseUrl, roomId].join('/'));
     }, [roomId, setUrl, baseUrl]);
 
+    useEffect(() => {
+        socket.connect();
+
+        return () => {
+            socket.disconnect();
+        };
+    }, [])
+
+    useEffect(() => {
+        if (!authorized) {
+            dispatch(addNotificationWithTimeout({type: 'info', message: 'Sign in to be able to join rooms' }));
+        }
+    }, [authorized, dispatch])
+
+    useEffect(() => {
+        const onConnect = () => {
+            if (paramRoomId) {
+                socket.emit('joinRoom', paramRoomId);
+            } else {
+                socket.emit('createRoom', roomId);
+            }
+        }
+
+        const onRoomCreated = (roomInfo) => {
+            dispatch(setRoom(roomInfo));
+        }
+
+        const onRoomJoined = (roomInfo) => {
+
+            dispatch(setRoom(roomInfo));
+        }
+
+        socket.on('connect', onConnect);
+        socket.on('roomCreated', onRoomCreated);
+        socket.on('roomJoined', onRoomJoined);
+
+        return () => {
+            socket.off('connect', onConnect);
+            socket.off('roomCreated', onRoomCreated);
+            socket.off('roomJoined', onRoomJoined);
+        }
+    }, [dispatch, roomId, paramRoomId])
+
     return (
         <Page>
-            {!roomId && (
+            {!roomId && !paramRoomId && (
                 <Navigate to="/room" />
+            )}
+            {roomId && paramRoomId && (
+                <Navigate to='/room/u' />
             )}
             {authorized
                 ?
                 <StyledRoomBlock>
                     <H2>Room</H2>
-                    <H3>Invite friends by this link</H3>
                     <StyledRowBlock>
                         <StyledUrl>{url}</StyledUrl>
                         <StyledCopyIcon onClick={handleCopyLink} />
                     </StyledRowBlock>
+
+                    {roomMembers.length &&
+                        <Fragment>
+                            <H2>Members</H2>
+                            <ul>
+                                {roomMembers.map(({ name, userId }) => (
+                                    <li key={userId} style={{ color: 'black' }}>{name}</li>
+                                ))}
+                            </ul>
+                        </Fragment>
+                    }
+
                 </StyledRoomBlock>
                 :
-                <ErrorH1>
-                    Sign in to be able to join rooms
-                </ErrorH1>
+                <Navigate to='/' />
             }
         </Page>
     )

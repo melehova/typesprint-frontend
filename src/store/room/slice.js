@@ -4,6 +4,7 @@ import { createRoomThunk } from "./thunk";
 const initialState = {
     id: null,
     created: false,
+    members: []
 };
 
 export const roomSlice = createSlice({
@@ -15,6 +16,18 @@ export const roomSlice = createSlice({
             state.created = true;
         },
         clearRoom: () => initialState,
+        addMember: (state, { payload: id }) => {
+            state.members.push(id);
+        },
+        setMembers: (state, { payload: members }) => {
+            state.members = members;
+        },
+        setRoom: (state, { payload }) => {
+            return {
+                ...state,
+                ...payload
+            };
+        }
     },
     extraReducers: builder =>
         builder.addCase(createRoomThunk.fulfilled, (state, { payload: { roomId } }) => {
@@ -25,6 +38,9 @@ export const roomSlice = createSlice({
 
 export const {
     setRoomId,
-    clearRoom } = roomSlice.actions;
+    clearRoom,
+    addMember,
+    setRoom
+} = roomSlice.actions;
 
 export default roomSlice.reducer;

@@ -6,3 +6,5 @@ export const roomSelector = sliceSelector(roomSlice);
 export const roomIdSelector = (state) => roomSelector(state).id;
 
 export const roomCreatedSelector = (state) => roomSelector(state).created;
+
+export const roomMembersSelector = (state) => roomSelector(state).members;
