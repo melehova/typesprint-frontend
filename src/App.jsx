@@ -6,6 +6,7 @@ import './App.css'
 import CreateRoom from './pages/CreateRoom';
 import Room from './pages/Room';
 import NotificationsBlock from './components/NotificationsBlock';
+import Login from './pages/Login';
 
 const App = () => {
 
@@ -15,6 +16,7 @@ const App = () => {
             <Header />
             <Routes>
                 <Route path='/' element={<Home />} />
+                <Route path='/login' element={<Login />} />
                 <Route path='/callback' element={<Callback />} />
                 <Route path='/room' element={<CreateRoom />} />
                 <Route path='/room/u' element={<Room />} />

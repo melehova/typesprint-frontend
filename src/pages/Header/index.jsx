@@ -1,5 +1,5 @@
 import { useSelector } from 'react-redux';
-import { Fragment, useState } from 'react';
+import { useState } from 'react';
 import { StyledLink, StyledHeader, Logo, NavUl, Profile, SignIn, StyledName, StyledImg, StyledUl, SignOut } from './styled';
 import { userProfileSelector } from '../../store/user/selectors';
 
@@ -22,33 +22,35 @@ const Header = () => {
     return (
         <StyledHeader>
             <Logo>Type Sprint</Logo>
-            {authorized ?
-                <Fragment>
-                    <nav>
-                        <NavUl>
-                            <li>
-                                <StyledLink to="/">Home</StyledLink>
-                            </li>
-                            {/* <li>
+            <nav>
+                <NavUl>
+                    <li>
+                        <StyledLink to="/">Home</StyledLink>
+                    </li>
+                    {/* <li>
                                 <StyledLink to="/room">Chat Room</StyledLink>
                             </li> */}
+
+                    {authorized &&
+                        <li>
+                            <StyledLink to="/room">Room</StyledLink>
+                        </li>
+                    }
+                </NavUl>
+            </nav>
+            {authorized ?
+                <Profile onClick={toggleDropdownHandler}>
+                    <StyledName>{name}</StyledName>
+                    <StyledImg src={photo} />
+                    {dropdown &&
+                        <StyledUl>
                             <li>
-                                <StyledLink to="/room">Room</StyledLink>
+                                <SignOut onClick={handleSignOut}>Sign Out</SignOut>
                             </li>
-                        </NavUl>
-                    </nav>
-                    <Profile onClick={toggleDropdownHandler}>
-                        <StyledName>{name}</StyledName>
-                        <StyledImg src={photo} />
-                        {dropdown &&
-                            <StyledUl>
-                                <li>
-                                    <SignOut onClick={handleSignOut}>Sign Out</SignOut>
-                                </li>
-                            </StyledUl>
-                        }
-                    </Profile>
-                </Fragment> :
+                        </StyledUl>
+                    }
+                </Profile>
+                :
                 <SignIn onClick={handleSignIn}>Sign In</SignIn>
             }
 

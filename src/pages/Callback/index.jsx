@@ -19,6 +19,7 @@ const Callback = () => {
             try {
                 const response = await axios.get('http://localhost:8080/api/profile');
                 dispatch(setUserProfile(response.data));
+                navigate(-3);
             } catch (error) {
                 if (error.response.status === 401) {
                     dispatch(clearUserProfile());
@@ -26,11 +27,8 @@ const Callback = () => {
                     dispatch(resetStatistics());
                     dispatch(clearRoom());
                     dispatch(clearNotifications());
-
+                    navigate(-1);
                 }
-                throw new Error('Profile fetch failed');
-            } finally {
-                navigate('/');
             }
         };
         fetchUserProfile();

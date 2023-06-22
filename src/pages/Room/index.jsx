@@ -7,7 +7,7 @@ import { userProfileSelector } from '../../store/user/selectors';
 import { roomIdSelector, roomMembersSelector } from '../../store/room/selectors';
 import { useState } from 'react';
 import { useEffect } from 'react';
-import { Navigate, useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { addNotificationWithTimeout } from '../../store/notifications/thunk';
 
 import { socket } from '../../services/socket';
@@ -49,22 +49,8 @@ const Room = () => {
     }, [])
 
     useEffect(() => {
-        if (!authorized) {
-            dispatch(addNotificationWithTimeout({ type: 'info', message: 'Sign in to be able to join rooms' }));
-        }
-    }, [authorized, dispatch])
-
-    useEffect(() => {
         const onConnect = () => {
-            if (paramRoomId) {
-                socket.emit('joinRoom', paramRoomId);
-            } else {
-                socket.emit('createRoom', roomId);
-            }
-        }
-
-        const onRoomCreated = (roomInfo) => {
-            dispatch(setRoom(roomInfo));
+            socket.emit('joinRoom', roomId || paramRoomId);
         }
 
         const onRoomJoined = (roomInfo) => {
@@ -72,18 +58,24 @@ const Room = () => {
             dispatch(setRoom(roomInfo));
         }
 
+        const onAuthError = () => {
+            navigate('/login');
+        }
+
         if (roomId && paramRoomId) {
             navigate('/room/u');
         }
 
         socket.on('connect', onConnect);
-        socket.on('roomCreated', onRoomCreated);
         socket.on('roomJoined', onRoomJoined);
+        socket.on('authError', onAuthError);
 
         return () => {
             socket.off('connect', onConnect);
-            socket.off('roomCreated', onRoomCreated);
             socket.off('roomJoined', onRoomJoined);
+            socket.off('authError', onAuthError);
+
+            // socket.emit('disconnect', roomId);
         }
     }, [dispatch, roomId, paramRoomId, navigate])
 
@@ -95,35 +87,34 @@ const Room = () => {
             navigate('/room/u');
             dispatch(addNotificationWithTimeout({ type: 'info', message: 'You can only have 1 room at a time' }));
         }
+        if (!authorized) {
+            navigate('/login');
+            dispatch(addNotificationWithTimeout({ type: 'info', message: 'Sign in to be able to join rooms' }));
+        }
     }, []);
 
 
     return (
         <Page>
-            {authorized
-                ?
-                <StyledRoomBlock>
-                    <H2>Room</H2>
-                    <StyledRowBlock>
-                        <StyledUrl>{url}</StyledUrl>
-                        <StyledCopyIcon onClick={handleCopyLink} />
-                    </StyledRowBlock>
+            <StyledRoomBlock>
+                <H2>Room</H2>
+                <StyledRowBlock>
+                    <StyledUrl>{url}</StyledUrl>
+                    <StyledCopyIcon onClick={handleCopyLink} />
+                </StyledRowBlock>
 
-                    {roomMembers.length &&
-                        <Fragment>
-                            <H2>Members</H2>
-                            <ul>
-                                {roomMembers.map(({ name, userId }) => (
-                                    <li key={userId} style={{ color: 'black' }}>{name}</li>
-                                ))}
-                            </ul>
-                        </Fragment>
-                    }
+                {roomMembers.length &&
+                    <Fragment>
+                        <H2>Members</H2>
+                        <ul>
+                            {roomMembers.map(({ name, userId }) => (
+                                <li key={userId} style={{ color: 'black' }}>{name}</li>
+                            ))}
+                        </ul>
+                    </Fragment>
+                }
 
-                </StyledRoomBlock>
-                :
-                <Navigate to='/' />
-            }
+            </StyledRoomBlock>
         </Page>
     )
 }
