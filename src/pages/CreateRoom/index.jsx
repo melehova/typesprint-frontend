@@ -25,7 +25,7 @@ const CreateRoom = () => {
             dispatch(addNotificationWithTimeout({type: 'info', message: 'You can only have 1 room at a time'}));
             navigate('/room/u');
         }
-    }, [roomId, dispatch, navigate])
+    }, [])
     
     return (
         <Page>

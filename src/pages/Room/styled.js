@@ -50,6 +50,7 @@ color: ${colors.black};
 overflow: hidden;
 text-wrap: nowrap;
 text-overflow: ellipsis;
+white-space: nowrap;
 `;
 
 export const StyledCopyIcon = styled(CopyAllIcon)`

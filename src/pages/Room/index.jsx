@@ -7,7 +7,7 @@ import { userProfileSelector } from '../../store/user/selectors';
 import { roomIdSelector, roomMembersSelector } from '../../store/room/selectors';
 import { useState } from 'react';
 import { useEffect } from 'react';
-import { Navigate, useParams } from 'react-router-dom';
+import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { addNotificationWithTimeout } from '../../store/notifications/thunk';
 
 import { socket } from '../../services/socket';
@@ -19,6 +19,7 @@ const Room = () => {
     const roomId = useSelector(roomIdSelector);
     const paramRoomId = useParams().roomId;
     const roomMembers = useSelector(roomMembersSelector);
+    const navigate = useNavigate();
 
     const baseUrl = window.location.href.split('/').slice(0, -1).join('/');
     const [url, setUrl] = useState('');
@@ -49,7 +50,7 @@ const Room = () => {
 
     useEffect(() => {
         if (!authorized) {
-            dispatch(addNotificationWithTimeout({type: 'info', message: 'Sign in to be able to join rooms' }));
+            dispatch(addNotificationWithTimeout({ type: 'info', message: 'Sign in to be able to join rooms' }));
         }
     }, [authorized, dispatch])
 
@@ -67,8 +68,12 @@ const Room = () => {
         }
 
         const onRoomJoined = (roomInfo) => {
-
+            console.log('room joined');
             dispatch(setRoom(roomInfo));
+        }
+
+        if (roomId && paramRoomId) {
+            navigate('/room/u');
         }
 
         socket.on('connect', onConnect);
@@ -80,16 +85,21 @@ const Room = () => {
             socket.off('roomCreated', onRoomCreated);
             socket.off('roomJoined', onRoomJoined);
         }
-    }, [dispatch, roomId, paramRoomId])
+    }, [dispatch, roomId, paramRoomId, navigate])
+
+    useEffect(() => {
+        if (!roomId && !paramRoomId) {
+            navigate('/room');
+        }
+        if (roomId && paramRoomId) {
+            navigate('/room/u');
+            dispatch(addNotificationWithTimeout({ type: 'info', message: 'You can only have 1 room at a time' }));
+        }
+    }, []);
+
 
     return (
         <Page>
-            {!roomId && !paramRoomId && (
-                <Navigate to="/room" />
-            )}
-            {roomId && paramRoomId && (
-                <Navigate to='/room/u' />
-            )}
             {authorized
                 ?
                 <StyledRoomBlock>
