@@ -62,6 +62,11 @@ const Room = () => {
             navigate('/login');
         }
 
+        const onInvalidRoom = () => {
+            dispatch(addNotificationWithTimeout({ type: 'fail', message: 'This room does not exist' }))
+            navigate('/room');
+        }
+
         if (roomId && paramRoomId) {
             navigate('/room/u');
         }
@@ -69,13 +74,13 @@ const Room = () => {
         socket.on('connect', onConnect);
         socket.on('roomJoined', onRoomJoined);
         socket.on('authError', onAuthError);
+        socket.on('invalidRoom', onInvalidRoom);
 
         return () => {
             socket.off('connect', onConnect);
             socket.off('roomJoined', onRoomJoined);
             socket.off('authError', onAuthError);
 
-            // socket.emit('disconnect', roomId);
         }
     }, [dispatch, roomId, paramRoomId, navigate])
 

@@ -27,7 +27,7 @@ const Callback = () => {
                     dispatch(resetStatistics());
                     dispatch(clearRoom());
                     dispatch(clearNotifications());
-                    navigate(-1);
+                    navigate('/');
                 }
             }
         };
