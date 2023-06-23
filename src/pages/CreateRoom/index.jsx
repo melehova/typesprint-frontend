@@ -18,7 +18,6 @@ const CreateRoom = () => {
 
     const handleCreateRoom = async () => {
         const created = await dispatch(createRoomThunk());
-        // console.log(created);
         if (created.error) {
             navigate('/login');
         }
