@@ -2,6 +2,8 @@ import { useSelector } from 'react-redux';
 import { useState } from 'react';
 import { StyledLink, StyledHeader, Logo, NavUl, Profile, SignIn, StyledName, StyledImg, StyledUl, SignOut } from './styled';
 import { userProfileSelector } from '../../store/user/selectors';
+import { roomStateSelector } from '../../store/room/selectors';
+import { Fragment } from 'react';
 
 const Header = () => {
     const handleSignIn = async () => {
@@ -13,6 +15,8 @@ const Header = () => {
     }
     const authorized = useSelector(userProfileSelector);
     const { name, photo } = authorized || {};
+
+    const roomState = useSelector(roomStateSelector);
     const [dropdown, toggleDropdown] = useState(false);
 
     const toggleDropdownHandler = () => {
@@ -32,9 +36,16 @@ const Header = () => {
                             </li> */}
 
                     {authorized &&
-                        <li>
-                            <StyledLink to="/room">Room</StyledLink>
-                        </li>
+                        <Fragment>
+                            <li>
+                                <StyledLink to="/room">Room</StyledLink>
+                            </li>
+                            {roomState &&
+                                <li>
+                                    <StyledLink to="/game">Game</StyledLink>
+                                </li>
+                            }
+                        </Fragment>
                     }
                 </NavUl>
             </nav>

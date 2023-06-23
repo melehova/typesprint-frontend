@@ -81,6 +81,11 @@ const Room = () => {
             navigate('/room');
         }
 
+        const onGameStarted = (roomInfo) => {
+            dispatch(setRoom(roomInfo));
+            navigate('/game');
+        }
+
         if (roomId && paramRoomId) {
             navigate('/room/u');
         }
@@ -90,13 +95,14 @@ const Room = () => {
         socket.on('authError', onAuthError);
         socket.on('invalidRoom', onInvalidRoom);
         socket.on('gameIsAlreadyStarted', onGameAlreadyStarted);
+        socket.on('gameStarted', onGameStarted);
 
         return () => {
             socket.off('connect', onConnect);
             socket.off('roomMembersUpdate', onRoomMemberUpdate);
             socket.off('authError', onAuthError);
             socket.off('invalidRoom', onInvalidRoom);
-            socket.off('gameIsAlreadyStarted', onGameAlreadyStarted);
+            socket.off('gameStarted', onGameStarted);
 
         }
     }, [dispatch, roomId, paramRoomId, navigate])

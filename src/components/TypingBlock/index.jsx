@@ -2,6 +2,7 @@ import axios from 'axios';
 // without credentials
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
+import { useLocation } from 'react-router-dom';
 import { StyledTypingBlock, TypedWords, TypedWord, Words, Word, TestInput } from './styled';
 
 import {
@@ -16,6 +17,7 @@ import {
     setSpeedCPM
 } from '../../store/statistics/slice'
 import { timerSelector } from '../../store/timer/selectors';
+import { roomWordsSelector } from '../../store/room/selectors';
 
 const TypingBlock = React.memo(() => {
     const [words, setWords] = useState([]);
@@ -27,17 +29,23 @@ const TypingBlock = React.memo(() => {
     const [correctChars, setCorrectChars] = useState(0);
     const [totalChars, setTotalChars] = useState(0);
 
+    const { pathname } = useLocation();
     const inputRef = useRef(null);
     const dispatch = useDispatch();
     const { timerStarted, timerExpired, timeLeft, timerDuration } = useSelector(timerSelector);
+    const roomWords = useSelector(roomWordsSelector);
 
     const fetchWords = useCallback(async () => {
         try {
-            const { data } = await axios.get(import.meta.env.VITE_WORDS_API_URL, {
-                params: {
-                    words: timerDuration / 1000 * 5
-                }
-            });
+
+            const data = (pathname === '/')
+                ? await axios.get(import.meta.env.VITE_WORDS_API_URL, {
+                    params: {
+                        words: timerDuration / 1000 * 5
+                    }
+                }).then(response => response.data)
+                : roomWords;
+
             const set = [...new Set(data)];
             setWords(set);
             setCurrentWord(set[0]);
@@ -56,7 +64,7 @@ const TypingBlock = React.memo(() => {
             console.error(error);
             throw new Error('Fetch words failed', error.message);
         }
-    }, [timerDuration, dispatch]);
+    }, [timerDuration, dispatch, pathname, roomWords]);
 
     useEffect(() => {
         fetchWords();

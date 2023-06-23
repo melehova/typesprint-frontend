@@ -7,6 +7,7 @@ import CreateRoom from './pages/CreateRoom';
 import Room from './pages/Room';
 import NotificationsBlock from './components/NotificationsBlock';
 import Login from './pages/Login';
+import Game from './pages/Game';
 
 const App = () => {
 
@@ -21,6 +22,7 @@ const App = () => {
                 <Route path='/room' element={<CreateRoom />} />
                 <Route path='/room/u' element={<Room />} />
                 <Route path='/room/:roomId' element={<Room />} />
+                <Route path='/game' element={<Game />} />
             </Routes>
 
             <NotificationsBlock />

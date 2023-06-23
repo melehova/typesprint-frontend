@@ -9,6 +9,7 @@ const initialState = {
     id: null,
     created: false,
     members: [],
+    state: null,
     hostMember: null,
 };
 
