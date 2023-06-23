@@ -1,24 +1,24 @@
-import { Page } from '../../components/styled'
-import { StyledRoomBlock, StyledRowBlock, StyledUrl, StyledCopyIcon, StyledDangerButton } from './styled'
-import { H2 } from '../../components/styled'
+import { Page, H2 } from '../../components/styled'
+import { StyledRoomBlock, StyledRowBlock, StyledUrl, StyledCopyIcon, StyledDangerButton, StyledButton, StyledButtonGroup, StyledMemberList } from './styled'
 
 import { useDispatch, useSelector } from 'react-redux';
 import { userProfileSelector } from '../../store/user/selectors';
-import { roomIdSelector, roomMembersSelector } from '../../store/room/selectors';
-import { useState } from 'react';
-import { useEffect } from 'react';
+import { roomHostSelector, roomHostMemberSelector, roomIdSelector, roomMembersSelector } from '../../store/room/selectors';
+import { useEffect, useState, Fragment } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { addNotificationWithTimeout } from '../../store/notifications/thunk';
+import Member from './components/Member';
 
 import { socket } from '../../services/socket';
-import { Fragment } from 'react';
-import { setRoom,clearRoom } from '../../store/room/slice';
+import { setRoom, clearRoom } from '../../store/room/slice';
 
 const Room = () => {
     const authorized = useSelector(userProfileSelector);
     const roomId = useSelector(roomIdSelector);
     const paramRoomId = useParams().roomId;
     const roomMembers = useSelector(roomMembersSelector);
+    const roomHost = useSelector(roomHostSelector);
+    const roomHostMember = useSelector(roomHostMemberSelector);
     const navigate = useNavigate();
 
     const baseUrl = window.location.href.split('/').slice(0, -1).join('/');
@@ -101,6 +101,9 @@ const Room = () => {
         }
     }, [authorized, dispatch, navigate, paramRoomId, roomId]);
 
+    useEffect(() => {
+        console.log(roomMembers);
+    }, [roomMembers])
 
     return (
         <Page>
@@ -114,14 +117,22 @@ const Room = () => {
                 {roomMembers.length &&
                     <Fragment>
                         <H2>Members</H2>
-                        <ul>
-                            {roomMembers.map(({ name, userId }) => (
-                                <li key={userId} style={{ color: 'black' }}>{name}</li>
-                            ))}
-                        </ul>
+                        <StyledMemberList>
+                            {roomHostMember &&
+                                <Member key={roomHostMember.userId} member={roomHostMember} host={true}></Member>
+                            }
+                            {roomMembers.map(member => {
+                                if (member && member.userId !== roomHost) {
+                                    return (<Member key={member.userId} member={member} />)
+                                }
+                            })}
+                        </StyledMemberList>
                     </Fragment>
                 }
-                <StyledDangerButton onClick={handleLeaveRoom}>Leave Room</StyledDangerButton>
+                <StyledButtonGroup>
+                    <StyledDangerButton onClick={handleLeaveRoom}>Leave Room</StyledDangerButton>
+                    <StyledButton>Start game</StyledButton>
+                </StyledButtonGroup>
 
             </StyledRoomBlock>
         </Page>

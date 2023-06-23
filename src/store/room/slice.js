@@ -1,10 +1,15 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { createRoomThunk } from "./thunk";
+import { darkColors } from "../../assets/colors";
+import { shuffle } from "../../utils/shuffleArray";
+
+const colors = shuffle(Object.keys(darkColors));
 
 const initialState = {
     id: null,
     created: false,
-    members: []
+    members: [],
+    hostMember: null,
 };
 
 export const roomSlice = createSlice({
@@ -25,7 +30,11 @@ export const roomSlice = createSlice({
         setRoom: (state, { payload: {members, ...rest} }) => {
             return {
                 ...state,
-                members: Object.values(members),
+                hostMember: members[rest.host],
+                members: Object.values(members).map((e, i) => {
+                    e.color = colors[i % colors.length];
+                    return e;
+                }),
                 ...rest
             };
         }

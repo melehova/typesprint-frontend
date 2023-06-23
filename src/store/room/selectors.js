@@ -8,3 +8,7 @@ export const roomIdSelector = (state) => roomSelector(state).id;
 export const roomCreatedSelector = (state) => roomSelector(state).created;
 
 export const roomMembersSelector = (state) => roomSelector(state).members;
+
+export const roomHostSelector = (state) => roomSelector(state).host;
+
+export const roomHostMemberSelector = (state) => roomSelector(state).hostMember;

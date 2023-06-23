@@ -15,6 +15,7 @@ padding: 0.5rem 1rem;
 
 ${buttonFont}
 background: ${colors.secondary};
+border: 2px solid ${colors.secondary};
 color: ${colors.white};
 
 border-radius: 10px;
@@ -25,6 +26,14 @@ background: transparent;
 color: ${colors.danger};
 border: 2px solid ${colors.danger};
 `;
+
+export const StyledButtonGroup = styled.div`
+display: flex;
+justify-content: space-between;
+align-items: center;
+align-self: stretch;
+`;
+
 
 export const StyledRoomBlock = styled(Board)`
 padding: 2rem 3rem; 
@@ -66,4 +75,15 @@ cursor: pointer;
 &:hover {
     color: ${colors.primary};
 }
+`;
+
+export const StyledMemberList = styled.ul`
+display: flex;
+align-items: flex-start;
+align-content: flex-start;
+padding: 0;
+margin: 0;
+gap: 0.75rem;
+align-self: stretch;
+flex-wrap: wrap;
 `;
