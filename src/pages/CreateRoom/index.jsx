@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { userProfileSelector } from '../../store/user/selectors';
 import { roomCreatedSelector, roomIdSelector } from '../../store/room/selectors';
 import { createRoomThunk } from '../../store/room/thunk';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
 import { addNotificationWithTimeout } from '../../store/notifications/thunk';
 
@@ -16,22 +16,29 @@ const CreateRoom = () => {
     const roomId = useSelector(roomIdSelector);
     const navigate = useNavigate();
 
-    const handleCreateRoom = () => {
-        dispatch(createRoomThunk());
+    const handleCreateRoom = async () => {
+        const created = await dispatch(createRoomThunk());
+        // console.log(created);
+        if (created.error) {
+            navigate('/login');
+        }
     }
 
     useEffect(() => {
         if (roomId) {
-            dispatch(addNotificationWithTimeout({type: 'info', message: 'You can only have 1 room at a time'}));
+            dispatch(addNotificationWithTimeout({ type: 'info', message: 'You can only have 1 room at a time' }));
             navigate('/room/u');
         }
     }, [])
-    
+
+    useEffect(() => {
+        if (roomCreated) {
+            navigate('/room/u');
+        }
+    }, [roomCreated, navigate]);
+
     return (
         <Page>
-            {roomCreated && (
-                <Navigate to="/room/u" />
-            )}
             {authorized
                 ?
                 <StyledRoomBlock>

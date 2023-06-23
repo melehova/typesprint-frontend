@@ -40,6 +40,10 @@ const Room = () => {
         dispatch(clearRoom());
     }
 
+    const handleStartGame = () => {
+        socket.emit('gameStart', roomId);
+    }
+
     useEffect(() => {
         setUrl([baseUrl, roomId].join('/'));
     }, [roomId, setUrl, baseUrl]);
@@ -67,6 +71,13 @@ const Room = () => {
 
         const onInvalidRoom = () => {
             dispatch(addNotificationWithTimeout({ type: 'fail', message: 'This room does not exist' }))
+            dispatch(clearRoom());
+            navigate('/room');
+        }
+
+        const onGameAlreadyStarted = () => {
+            dispatch(addNotificationWithTimeout({ type: 'fail', message: 'Game in this room has already been started' }))
+            dispatch(clearRoom());
             navigate('/room');
         }
 
@@ -78,11 +89,14 @@ const Room = () => {
         socket.on('roomMembersUpdate', onRoomMemberUpdate);
         socket.on('authError', onAuthError);
         socket.on('invalidRoom', onInvalidRoom);
+        socket.on('gameIsAlreadyStarted', onGameAlreadyStarted);
 
         return () => {
             socket.off('connect', onConnect);
             socket.off('roomMembersUpdate', onRoomMemberUpdate);
             socket.off('authError', onAuthError);
+            socket.off('invalidRoom', onInvalidRoom);
+            socket.off('gameIsAlreadyStarted', onGameAlreadyStarted);
 
         }
     }, [dispatch, roomId, paramRoomId, navigate])
@@ -101,10 +115,6 @@ const Room = () => {
         }
     }, [authorized, dispatch, navigate, paramRoomId, roomId]);
 
-    useEffect(() => {
-        console.log(roomMembers);
-    }, [roomMembers])
-
     return (
         <Page>
             <StyledRoomBlock>
@@ -119,7 +129,7 @@ const Room = () => {
                         <H2>Members</H2>
                         <StyledMemberList>
                             {roomHostMember &&
-                                <Member key={roomHostMember.userId} member={roomHostMember} host={true}></Member>
+                                <Member key={roomHost} member={roomHostMember} host={true}></Member>
                             }
                             {roomMembers.map(member => {
                                 if (member && member.userId !== roomHost) {
@@ -131,7 +141,9 @@ const Room = () => {
                 }
                 <StyledButtonGroup>
                     <StyledDangerButton onClick={handleLeaveRoom}>Leave Room</StyledDangerButton>
-                    <StyledButton>Start game</StyledButton>
+                    {authorized && authorized.userId === roomHost &&
+                        <StyledButton onClick={handleStartGame}>Start game</StyledButton>
+                    }
                 </StyledButtonGroup>
 
             </StyledRoomBlock>

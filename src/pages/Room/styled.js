@@ -32,6 +32,7 @@ display: flex;
 justify-content: space-between;
 align-items: center;
 align-self: stretch;
+margin-top:2rem;
 `;
 
 

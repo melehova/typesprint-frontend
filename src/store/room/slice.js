@@ -27,7 +27,7 @@ export const roomSlice = createSlice({
         setMembers: (state, { payload: members }) => {
             state.members = Object.values(members);
         },
-        setRoom: (state, { payload: {members, ...rest} }) => {
+        setRoom: (state, { payload: { members, ...rest } }) => {
             return {
                 ...state,
                 hostMember: members[rest.host],
@@ -40,10 +40,15 @@ export const roomSlice = createSlice({
         }
     },
     extraReducers: builder =>
-        builder.addCase(createRoomThunk.fulfilled, (state, { payload: { roomId } }) => {
-            state.created = true;
-            state.id = roomId;
-        })
+        builder
+            .addCase(createRoomThunk.fulfilled, (state, { payload: { roomId } }) => {
+                state.created = true;
+                state.id = roomId;
+            })
+            .addCase(createRoomThunk.rejected, (state) => {
+                state.created = false;
+                state.id = null;
+            })
 })
 
 export const {
