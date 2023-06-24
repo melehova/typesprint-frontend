@@ -1,5 +1,6 @@
 import { Page, H2 } from '../../components/styled'
-import { StyledRoomBlock, StyledRowBlock, StyledUrl, StyledCopyIcon, StyledDangerButton, StyledButton, StyledButtonGroup, StyledMemberList } from './styled'
+import { StyledRoomBlock, StyledRowBlock, StyledUrl, StyledCopyIcon, StyledButtonGroup, StyledMemberList } from './styled'
+import { StyledButton, StyledDangerButton } from '../../components/styled';
 
 import { useDispatch, useSelector } from 'react-redux';
 import { userProfileSelector } from '../../store/user/selectors';
@@ -38,6 +39,7 @@ const Room = () => {
     }
 
     const handleLeaveRoom = () => {
+        socket.disconnect();
         dispatch(clearRoom());
     }
 
@@ -51,10 +53,6 @@ const Room = () => {
 
     useEffect(() => {
         socket.connect();
-
-        // return () => {
-        //     socket.disconnect();
-        // };
     }, [])
 
     useEffect(() => {
@@ -111,17 +109,12 @@ const Room = () => {
     useEffect(() => {
         if (roomState) {
             navigate('/game');
-            dispatch(addNotificationWithTimeout({ type: 'info', message: 'You can only have 1 room at a time' }));
-        }
-
-        if (!roomId && !paramRoomId) {
+        } else if (!roomId && !paramRoomId) {
             navigate('/room');
-        }
-        if (roomId && paramRoomId) {
+        } else if (roomId && paramRoomId) {
             navigate('/room/u');
             dispatch(addNotificationWithTimeout({ type: 'info', message: 'You can only have 1 room at a time' }));
-        }
-        if (!authorized) {
+        } else if (!authorized) {
             navigate('/login');
             dispatch(addNotificationWithTimeout({ type: 'info', message: 'Sign in to be able to join rooms' }));
         }

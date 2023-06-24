@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { subSloganFont, sloganFont, h2Font } from "../assets/fonts";
+import { subSloganFont, sloganFont, h2Font, buttonFont } from "../assets/fonts";
 import { colors } from "../assets/colors";
 import { basicShadow } from "../assets/shadows";
 import { borderRadius } from "../assets/borderRadius";
@@ -50,4 +50,25 @@ padding: 0;
 display: flex;
 justify-content: center;
 align-items: center;
+`;
+
+export const StyledButton = styled.button`
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+padding: 0.5rem 1rem;
+
+${buttonFont}
+background: ${colors.secondary};
+border: 2px solid ${colors.secondary};
+color: ${colors.white};
+
+border-radius: 10px;
+`;
+
+export const StyledDangerButton = styled(StyledButton)`
+background: transparent;
+color: ${colors.danger};
+border: 2px solid ${colors.danger};
 `;

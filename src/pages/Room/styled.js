@@ -1,31 +1,10 @@
 import styled from 'styled-components';
-import { buttonFont, plainFont } from '../../assets/fonts';
+import { plainFont } from '../../assets/fonts';
 import { colors } from '../../assets/colors';
 import { Board } from '../../components/styled';
 import { borderRadius } from '../../assets/borderRadius';
 
 import CopyAllIcon from '@mui/icons-material/CopyAll';
-
-export const StyledButton = styled.button`
-display: flex;
-flex-direction: row;
-justify-content: center;
-align-items: center;
-padding: 0.5rem 1rem;
-
-${buttonFont}
-background: ${colors.secondary};
-border: 2px solid ${colors.secondary};
-color: ${colors.white};
-
-border-radius: 10px;
-`;
-
-export const StyledDangerButton = styled(StyledButton)`
-background: transparent;
-color: ${colors.danger};
-border: 2px solid ${colors.danger};
-`;
 
 export const StyledButtonGroup = styled.div`
 display: flex;

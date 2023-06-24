@@ -40,12 +40,14 @@ export const roomSlice = createSlice({
             state.members = Object.values(members);
         },
         setRoom: (state, { payload: { members, ...rest } }) => {
+            const membersIds = Object.values(state.members).map(m => m.userId);
             return {
                 ...state,
                 hostMember: members[rest.host],
                 members: Object.values(members).map((e, i) => {
-                    e.color = colors[i % colors.length];
-
+                    if (!(e.userId in membersIds)) {
+                        e.color = colors[i % colors.length];
+                    }
                     [e.fullName, e.name] = [e.name, e.name.split(' ')[0]]
                     return e;
                 }),

@@ -1,5 +1,6 @@
 import { Page, ErrorH1, H3 } from '../../components/styled'
-import { StyledButton, StyledRoomBlock } from './styled'
+import { StyledRoomBlock } from './styled'
+import { StyledButton } from '../../components/styled';
 
 import { useDispatch, useSelector } from 'react-redux';
 import { userProfileSelector } from '../../store/user/selectors';
@@ -24,11 +25,11 @@ const CreateRoom = () => {
     }
 
     useEffect(() => {
-        if (roomId) {
+        if (roomId && !roomCreated) {
             dispatch(addNotificationWithTimeout({ type: 'info', message: 'You can only have 1 room at a time' }));
             navigate('/room/u');
         }
-    }, [])
+    }, [dispatch, navigate, roomId, roomCreated])
 
     useEffect(() => {
         if (roomCreated) {
