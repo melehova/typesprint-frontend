@@ -5,7 +5,7 @@ const Member = ({ member: { userId, photo, name, color }, host = false }) => {
     return (
         <StyledMember key={userId} color={color}>
             <StyledMemberAvatar src={photo} />
-            {name.split(' ')[0]}
+            {name}
             {host &&
                 <StyledHostStar color={color} />
             }

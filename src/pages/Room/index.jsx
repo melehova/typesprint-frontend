@@ -3,7 +3,7 @@ import { StyledRoomBlock, StyledRowBlock, StyledUrl, StyledCopyIcon, StyledDange
 
 import { useDispatch, useSelector } from 'react-redux';
 import { userProfileSelector } from '../../store/user/selectors';
-import { roomHostSelector, roomHostMemberSelector, roomIdSelector, roomMembersSelector } from '../../store/room/selectors';
+import { roomHostSelector, roomHostMemberSelector, roomIdSelector, roomMembersSelector, roomStateSelector } from '../../store/room/selectors';
 import { useEffect, useState, Fragment } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { addNotificationWithTimeout } from '../../store/notifications/thunk';
@@ -19,6 +19,7 @@ const Room = () => {
     const roomMembers = useSelector(roomMembersSelector);
     const roomHost = useSelector(roomHostSelector);
     const roomHostMember = useSelector(roomHostMemberSelector);
+    const roomState = useSelector(roomStateSelector);
     const navigate = useNavigate();
 
     const baseUrl = window.location.href.split('/').slice(0, -1).join('/');
@@ -51,9 +52,9 @@ const Room = () => {
     useEffect(() => {
         socket.connect();
 
-        return () => {
-            socket.disconnect();
-        };
+        // return () => {
+        //     socket.disconnect();
+        // };
     }, [])
 
     useEffect(() => {
@@ -108,6 +109,11 @@ const Room = () => {
     }, [dispatch, roomId, paramRoomId, navigate])
 
     useEffect(() => {
+        if (roomState) {
+            navigate('/game');
+            dispatch(addNotificationWithTimeout({ type: 'info', message: 'You can only have 1 room at a time' }));
+        }
+
         if (!roomId && !paramRoomId) {
             navigate('/room');
         }
@@ -119,7 +125,7 @@ const Room = () => {
             navigate('/login');
             dispatch(addNotificationWithTimeout({ type: 'info', message: 'Sign in to be able to join rooms' }));
         }
-    }, [authorized, dispatch, navigate, paramRoomId, roomId]);
+    }, [authorized, dispatch, navigate, paramRoomId, roomId, roomState]);
 
     return (
         <Page>

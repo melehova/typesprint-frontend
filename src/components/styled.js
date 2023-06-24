@@ -44,3 +44,10 @@ color: ${colors.black};
 font-size: x-large;
 
 `;
+
+export const Ul = styled.ul`
+padding: 0;
+display: flex;
+justify-content: center;
+align-items: center;
+`;

@@ -11,6 +11,17 @@ const initialState = {
     members: [],
     state: null,
     hostMember: null,
+    game: {
+        words: [],
+        typedWords: [],
+        typedPart: '',
+        currentWord: '',
+        isCompleted: false,
+        isCorrect: true,
+        correctChars: 0,
+        totalTypedChars: 0,
+        totalChars: 0,
+    }
 };
 
 export const roomSlice = createSlice({
@@ -34,6 +45,8 @@ export const roomSlice = createSlice({
                 hostMember: members[rest.host],
                 members: Object.values(members).map((e, i) => {
                     e.color = colors[i % colors.length];
+
+                    [e.fullName, e.name] = [e.name, e.name.split(' ')[0]]
                     return e;
                 }),
                 ...rest

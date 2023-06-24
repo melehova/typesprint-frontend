@@ -1,6 +1,6 @@
 import { useSelector } from 'react-redux';
 
-import TypingBlock from '../../components/TypingBlock';
+import TypingBlock from '../../components/TypingBlock/Single';
 import { H1, H3 } from '../../components/styled';
 import { Page } from '../../components/styled';
 import FinishSingle from '../../modal/FinishSingle';

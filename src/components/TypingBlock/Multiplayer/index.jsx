@@ -3,21 +3,21 @@ import axios from 'axios';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { useLocation } from 'react-router-dom';
-import { StyledTypingBlock, TypedWords, TypedWord, Words, Word, TestInput } from './styled';
+import { StyledTypingBlock, TypedWords, TypedWord, Words, Word, TestInput } from '../styled';
 
 import {
     setTimerStarted,
     resetTimer,
-} from '../../store/timer/slice';
+} from '../../../store/timer/slice';
 
 import {
     setSpeedWPM,
     resetStatistics,
     setAccuracy,
     setSpeedCPM
-} from '../../store/statistics/slice'
-import { timerSelector } from '../../store/timer/selectors';
-import { roomWordsSelector } from '../../store/room/selectors';
+} from '../../../store/statistics/slice'
+import { timerSelector } from '../../../store/timer/selectors';
+import { roomWordsSelector } from '../../../store/room/selectors';
 
 const TypingBlock = React.memo(() => {
     const [words, setWords] = useState([]);
@@ -37,7 +37,6 @@ const TypingBlock = React.memo(() => {
 
     const fetchWords = useCallback(async () => {
         try {
-
             const data = (pathname === '/')
                 ? await axios.get(import.meta.env.VITE_WORDS_API_URL, {
                     params: {
@@ -65,10 +64,6 @@ const TypingBlock = React.memo(() => {
             throw new Error('Fetch words failed', error.message);
         }
     }, [timerDuration, dispatch, pathname, roomWords]);
-
-    useEffect(() => {
-        fetchWords();
-    }, [fetchWords]);
 
     // when restart timer reset words set
     useEffect(() => {
@@ -160,6 +155,7 @@ const TypingBlock = React.memo(() => {
                     typedWords.map(w => (
                         <TypedWord key={w}>{w}</TypedWord>
                     ))}
+                    <TypedWord>helo</TypedWord>
                 <TestInput
                     tabIndex="1"
                     contentEditable={!timerExpired}

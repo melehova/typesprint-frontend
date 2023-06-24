@@ -10,4 +10,5 @@ gap: 16px;
 position: absolute;
 left: 1rem;
 bottom: 1rem;
+z-index: 10;
 `;
