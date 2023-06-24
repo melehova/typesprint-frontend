@@ -31,6 +31,6 @@ position: absolute;
 stroke: ${colors.primary};
 fill: none;
 stroke-width: ${(props) => props.strokeWidth};
-height: ${(props) => props.timerSize}px;
-width: ${(props) => props.timerSize}px;
+height: ${(props) => props.timerHeight}px;
+width: ${(props) => props.timerWidth}px;
 `;

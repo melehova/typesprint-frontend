@@ -5,16 +5,17 @@ import {
     clearTimeLeft,
     setTimerExpired,
     setTimerStarted,
-} from '../../store/timer/slice';
-import { StyledTimer, StyledTime, StyledSVG } from './styled';
-import svgEllipseArc from '../../utils/genSvg'
-import { timerSelector } from '../../store/timer/selectors';
+} from '../../../store/timer/slice';
+import { StyledTimer, StyledTime, StyledSVG } from '../styled';
+import svgEllipseArc from '../../../utils/genSvg'
+import { timerSelector } from '../../../store/timer/selectors';
 
 const Timer = () => {
 
     const dispatch = useDispatch();
-    const { timeLeft, /*timerExpired,*/ timerStarted, timerDuration } = useSelector(timerSelector);
-    const [timerSize, setTimerSize] = useState(null);
+    const { timeLeft, timerStarted, timerDuration } = useSelector(timerSelector);
+    const [timerHeight, setTimerHeight] = useState(null);
+    const [timerWidth, setTimerWidth] = useState(null);
     const strokeWidth = 7;
 
     const timerRef = useRef(null);
@@ -22,7 +23,8 @@ const Timer = () => {
     useEffect(() => {
         const timerElement = timerRef.current;
         const computedStyles = window.getComputedStyle(timerElement);
-        setTimerSize(+computedStyles.getPropertyValue('height').slice(0, -2));
+        setTimerHeight(+computedStyles.getPropertyValue('height').slice(0, -2));
+        setTimerWidth(+computedStyles.getPropertyValue('width').slice(0, -2));
     }, []);
 
     useEffect(() => {
@@ -52,16 +54,14 @@ const Timer = () => {
         };
     }, [dispatch, timerStarted, timerDuration]);
 
-    /* {timerExpired && timeLeft === null && <div>Time is up!</div>} */
-
     return (
         <StyledTimer ref={timerRef}>
             <StyledTime>{Math.ceil((timeLeft === null ? timerDuration : timeLeft) / 1000)}</StyledTime>
             seconds
-            {timerSize &&
-                <StyledSVG strokeWidth={strokeWidth} timerSize={timerSize} >
+            {timerHeight && timerWidth &&
+                <StyledSVG strokeWidth={strokeWidth} timerWidth={timerWidth} timerHeight={timerHeight} >
                     <path
-                        d={svgEllipseArc(timerSize,
+                        d={svgEllipseArc(timerHeight, timerWidth,
                             timeLeft ? timeLeft * 360 / timerDuration : 359.99999,
                             strokeWidth)}
                         strokeLinecap="round"

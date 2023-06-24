@@ -16,6 +16,7 @@ import {
     setSpeedCPM
 } from '../../../store/statistics/slice'
 import { timerSelector } from '../../../store/timer/selectors';
+import { moveCaret } from '../../../utils/moveCaret';
 
 const TypingBlock = React.memo(() => {
     const [words, setWords] = useState([]);
@@ -127,12 +128,7 @@ const TypingBlock = React.memo(() => {
         setTotalChars(s => s + 1);
 
         // move caret to the end of input
-        const range = document.createRange();
-        const selection = window.getSelection();
-        range.selectNodeContents(target);
-        range.collapse(false);
-        selection.removeAllRanges();
-        selection.addRange(range);
+        moveCaret(inputRef.current);
 
         setTypedPart(target.innerText);
 

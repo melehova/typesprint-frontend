@@ -12,6 +12,7 @@ import Member from './components/Member';
 
 import { socket } from '../../services/socket';
 import { setRoom, clearRoom } from '../../store/room/slice';
+import { setGameTimerStarted } from '../../store/room/slice';
 
 const Room = () => {
     const authorized = useSelector(userProfileSelector);
@@ -82,6 +83,7 @@ const Room = () => {
 
         const onGameStarted = (roomInfo) => {
             dispatch(setRoom(roomInfo));
+            dispatch(setGameTimerStarted(Date.now()));
             navigate('/game');
         }
 

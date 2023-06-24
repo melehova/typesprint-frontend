@@ -7,11 +7,11 @@ const rotateMatrix = (x => [[cos(x), -sin(x)], [sin(x), cos(x)]]);
 const vecAdd = (([a1, a2], [b1, b2]) => [a1 + b1, a2 + b2]);
 const degToRad = d => d * (pi / 180)
 
-const svgEllipseArc = ((timerSize, angle, strokeWidth) => {
-    const cx = timerSize / 2,
-        cy = timerSize / 2,
-        rx = (timerSize - strokeWidth) / 2,
-        ry = (timerSize - strokeWidth) / 2,
+const svgEllipseArc = ((timerHeight, timerWidth, angle, strokeWidth) => {
+    const cx = timerWidth / 2,
+        cy = timerHeight / 2,
+        rx = (timerWidth - strokeWidth) / 2,
+        ry = (timerHeight - strokeWidth) / 2,
         fi = 0;
 
     /* [
