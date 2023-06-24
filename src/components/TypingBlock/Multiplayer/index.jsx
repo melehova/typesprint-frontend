@@ -19,7 +19,7 @@ import {
     setGameCorrectChars,
     setGameTotalChars,
     setGameProgress,
-    setGameMemberProgress,
+    setGameMembersProgress,
 } from '../../../store/room/slice';
 import { moveCaret } from '../../../utils/moveCaret';
 import { statisticsSelector } from '../../../store/statistics/selectors';
@@ -54,7 +54,7 @@ const TypingBlock = () => {
     useEffect(() => {
 
         const onUpdatedProgressAndSpeed = (data) => {
-            dispatch(setGameMemberProgress(data));
+            dispatch(setGameMembersProgress(data));
         }
 
         dispatch(setGameProgress());

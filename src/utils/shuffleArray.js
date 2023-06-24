@@ -1,14 +1,8 @@
 export const shuffle = (array) => {
-    let copy = [], n = array.length, i;
-
-    while (n) {
-        i = Math.floor(Math.random() * array.length);
-        if (i in array) {
-            copy.push(array[i]);
-            delete array[i];
-            n--;
-        }
-    }
-
-    return copy;
+    const shuffled = [...array];
+    shuffled.forEach((_, i) => {
+        let j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    })
+    return shuffled
 }

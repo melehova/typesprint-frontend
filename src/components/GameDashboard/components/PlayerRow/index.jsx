@@ -1,4 +1,3 @@
-// import { useEffect, useState } from "react";
 import { StyledRow, StyledText, StyledName, StyledProgressSlider, StyledProgressFill } from "./styled";
 import PropTypes from 'prop-types';
 
