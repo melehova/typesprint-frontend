@@ -20,6 +20,7 @@ const initialState = {
         isCorrect: true,
         correctChars: 0,
         totalChars: 0,
+        progress: 0,
     },
     timer: {
         timeLeft: null,
@@ -38,6 +39,10 @@ const setGameProperty = (property, { game, ...rest }, { payload }) => {
         }
     }
 };
+
+const arrayElementsLength = (array) => {
+    return array.reduce((len, e) => len + e.length, 0)
+}
 
 export const roomSlice = createSlice({
     name: 'room',
@@ -107,6 +112,30 @@ export const roomSlice = createSlice({
             state.timer.timerStarted = action.payload;
         },
         resetGameTimer: () => initialState.timer,
+        setGameProgress: ({ game, ...rest }) => {
+            const { typedPart, typedWords, words } = game;
+            const progress = (typedPart.length + arrayElementsLength(typedWords)) * 100 / arrayElementsLength(words);
+            return {
+                ...rest,
+                game: {
+                    ...game,
+                    progress,
+                }
+            }
+        },
+        setGameMemberProgress: ({ members, ...rest }, { payload }) => {
+            return {
+                ...rest,
+                members: members.map(m => {
+                    const { progress, speedWPM } = payload[m.userId] || m;
+                    return {
+                        ...m,
+                        progress,
+                        speedWPM
+                    }
+                })
+            }
+        }
     },
     extraReducers: builder =>
         builder
@@ -140,7 +169,9 @@ export const {
     clearGameTimeLeft,
     setGameTimerExpired,
     setGameTimerStarted,
-    resetGameTimer
+    resetGameTimer,
+    setGameProgress,
+    setGameMemberProgress
 } = roomSlice.actions;
 
 export default roomSlice.reducer;

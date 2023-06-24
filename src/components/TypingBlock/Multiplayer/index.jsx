@@ -1,13 +1,14 @@
 import { useEffect, useRef } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { StyledTypingBlock, TypedWords, TypedWord, Words, Word, TestInput } from '../styled';
+import { socket } from '../../../services/socket';
 
 import {
     setSpeedWPM,
     setAccuracy,
     setSpeedCPM
 } from '../../../store/statistics/slice'
-import { roomGameSelector, roomTimerSelector } from '../../../store/room/selectors';
+import { roomGameSelector, roomIdSelector, roomTimerSelector } from '../../../store/room/selectors';
 import {
     setGameWords,
     setGameTypedWords,
@@ -17,8 +18,11 @@ import {
     setGameIsCorrect,
     setGameCorrectChars,
     setGameTotalChars,
+    setGameProgress,
+    setGameMemberProgress,
 } from '../../../store/room/slice';
 import { moveCaret } from '../../../utils/moveCaret';
+import { statisticsSelector } from '../../../store/statistics/selectors';
 
 const TypingBlock = () => {
     const { words,
@@ -28,7 +32,11 @@ const TypingBlock = () => {
         isCompleted,
         isCorrect,
         correctChars,
-        totalChars } = useSelector(roomGameSelector);
+        totalChars,
+        progress } = useSelector(roomGameSelector);
+
+    const { speedWPM } = useSelector(statisticsSelector);
+    const roomId = useSelector(roomIdSelector);
 
     const inputRef = useRef(null);
     const dispatch = useDispatch();
@@ -42,6 +50,22 @@ const TypingBlock = () => {
         moveCaret(inputRef.current);
         inputRef.current.focus();
     }, [dispatch])
+
+    useEffect(() => {
+
+        const onUpdatedProgressAndSpeed = (data) => {
+            dispatch(setGameMemberProgress(data));
+        }
+
+        dispatch(setGameProgress());
+        socket.emit('updateProgressAndSpeed', roomId, progress, speedWPM);
+
+        socket.on('updatedProgressAndSpeed', onUpdatedProgressAndSpeed);
+
+        return () => {
+            socket.off('updatedProgressAndSpeed', onUpdatedProgressAndSpeed);
+        }
+    }, [progress, speedWPM, roomId, dispatch])
 
     const handleTypingWord = (e) => {
         const { target, nativeEvent } = e;
@@ -68,6 +92,7 @@ const TypingBlock = () => {
             }
         } else if (nativeEvent.inputType === 'deleteContentBackward') {
             // if deleted 
+            target.innerText = target.innerText.trim();
             const deleted = typedPart.slice(target.innerText.length);
 
             if (target.innerText + deleted + currentPart === currentWord) {
@@ -112,7 +137,6 @@ const TypingBlock = () => {
                     typedWords.map(w => (
                         <TypedWord key={w}>{w}</TypedWord>
                     ))}
-                <TypedWord>helo</TypedWord>
                 <TestInput
                     tabIndex="1"
                     contentEditable={!timerExpired}

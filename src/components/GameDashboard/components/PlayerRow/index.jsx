@@ -1,27 +1,15 @@
-import { useEffect, useState } from "react";
-import { StyledRow, StyledText,StyledName, StyledProgressSlider, StyledProgressFill } from "./styled";
+// import { useEffect, useState } from "react";
+import { StyledRow, StyledText, StyledName, StyledProgressSlider, StyledProgressFill } from "./styled";
 import PropTypes from 'prop-types';
 
-const PlayerRow = ({ player: { name, color } }) => {
-
-    const [progress, setProgress] = useState(0);
-
-    useEffect(() => {
-
-        if (progress < 100) {
-            setTimeout(() => {
-                setProgress(state => state + 5);
-            }, 1000)
-        }
-
-    }, [progress])
+const PlayerRow = ({ player: { name, color, progress, speedWPM } }) => {
 
     return (<StyledRow>
         <StyledName color={color}>{name}</StyledName>
         <StyledProgressSlider>
             <StyledProgressFill color={color} style={{ width: `${progress}%` }} />
         </StyledProgressSlider>
-        <StyledText color={color}>speed</StyledText>
+        <StyledText color={color}>{speedWPM ? speedWPM + 'wpm' : ''}</StyledText>
     </StyledRow>)
 }
 
