@@ -5,4 +5,4 @@ export const userSelector = sliceSelector(userSlice);
 
 export const userProfileSelector = state => userSelector(state).userProfile;
 
-export const userIdSelector = state => userSelector(state).id;
+export const userIdSelector = state => userProfileSelector(state).userId;

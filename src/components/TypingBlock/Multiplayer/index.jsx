@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { StyledTypingBlock, TypedWords, TypedWord, Words, Word, TestInput } from '../styled';
+import { StyledGameInfo } from './styled';
 import { socket } from '../../../services/socket';
 
 import {
@@ -8,7 +9,7 @@ import {
     setAccuracy,
     setSpeedCPM
 } from '../../../store/statistics/slice'
-import { roomGameSelector, roomIdSelector, roomTimerSelector } from '../../../store/room/selectors';
+import { roomGameSelector, roomIdSelector, roomMembersSelector, roomTimerSelector } from '../../../store/room/selectors';
 import {
     setGameWords,
     setGameTypedWords,
@@ -23,6 +24,7 @@ import {
 } from '../../../store/room/slice';
 import { moveCaret } from '../../../utils/moveCaret';
 import { statisticsSelector } from '../../../store/statistics/selectors';
+import { userIdSelector } from '../../../store/user/selectors';
 
 const TypingBlock = () => {
     const { words,
@@ -42,6 +44,11 @@ const TypingBlock = () => {
     const dispatch = useDispatch();
     const { timerExpired, timeLeft, timerDuration } = useSelector(roomTimerSelector);
 
+    const members = useSelector(roomMembersSelector);
+    const userId = useSelector(userIdSelector);
+
+    const [place, setPlace] = useState('');
+
     useEffect(() => {
         dispatch(setAccuracy({ correctChars, totalChars }));
     }, [correctChars, totalChars, dispatch]);
@@ -52,20 +59,31 @@ const TypingBlock = () => {
     }, [dispatch])
 
     useEffect(() => {
+        dispatch(setGameProgress());
+        socket.emit('updateProgressAndSpeed', roomId, progress, { ...statisticsData });
+    }, [dispatch, progress, roomId, statisticsData, typedPart])
 
+    useEffect(() => {
         const onUpdatedProgressAndSpeed = (data) => {
             dispatch(setGameMembersProgress(data));
         }
-
-        dispatch(setGameProgress());
-        socket.emit('updateProgressAndSpeed', roomId, progress, { ...statisticsData });
-
         socket.on('updatedProgressAndSpeed', onUpdatedProgressAndSpeed);
 
         return () => {
             socket.off('updatedProgressAndSpeed', onUpdatedProgressAndSpeed);
         }
-    }, [progress, statisticsData, roomId, dispatch])
+    }, [dispatch])
+
+    useEffect(() => {
+        const place = {
+            1: 'st',
+            2: 'nd',
+            3: 'rd',
+        }
+        const p = members.findIndex(m => m.userId === userId) + 1;
+        const lastChar = p.toString().slice(-1);
+        setPlace(p + (place[lastChar] || 'th'));
+    }, [progress, members, userId])
 
     const handleTypingWord = (e) => {
         const { target, nativeEvent } = e;
@@ -131,7 +149,9 @@ const TypingBlock = () => {
 
     return (
         <StyledTypingBlock>
-
+            <StyledGameInfo>
+                {place} place
+            </StyledGameInfo>
             <TypedWords>
                 {typedWords &&
                     typedWords.map(w => (

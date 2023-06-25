@@ -6,6 +6,7 @@ import { Board } from '../styled';
 export const StyledTypingBlock = styled(Board)`
 margin: 1rem;
 overflow: hidden;
+position: relative;
 `;
 
 export const Words = styled.div`

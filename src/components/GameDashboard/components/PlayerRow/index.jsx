@@ -8,7 +8,7 @@ const PlayerRow = ({ player: { name, color, progress, speedWPM } }) => {
         <StyledProgressSlider>
             <StyledProgressFill color={color} style={{ width: `${progress}%` }} />
         </StyledProgressSlider>
-        <StyledText color={color}>{speedWPM ? speedWPM + 'wpm' : ''}</StyledText>
+        <StyledText color={color}>{speedWPM ? speedWPM  : 0} wpm</StyledText>
     </StyledRow>)
 }
 

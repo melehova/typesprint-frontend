@@ -6,7 +6,7 @@ import { StyledButton } from "../../../components/styled";
 import { socket } from "../../../services/socket";
 import { userProfileSelector } from "../../../store/user/selectors";
 import { useEffect } from "react";
-import {useNavigate} from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { clearGame, resetGameTimer, setGameTimerStarted, setRoom } from "../../../store/room/slice";
 import { resetStatistics } from "../../../store/statistics/slice";
 
@@ -30,6 +30,7 @@ const Finish = () => {
             dispatch(setRoom(roomInfo));
             dispatch(resetGameTimer());
             dispatch(setGameTimerStarted(Date.now()));
+            console.log('helo');
             navigate('/room/u');
         }
 
