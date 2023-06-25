@@ -27,6 +27,10 @@ const Game = () => {
         if (!roomId) {
             navigate('/room');
         }
+    }, [roomId, navigate])
+
+    useEffect(() => {
+        document.title = 'Game - TypeSprint';
     })
     return (
         <Page>

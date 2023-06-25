@@ -53,6 +53,7 @@ const Room = () => {
     }, [roomId, setUrl, baseUrl]);
 
     useEffect(() => {
+        document.title = 'Room - TypeSprint';
         socket.connect();
     }, [])
 

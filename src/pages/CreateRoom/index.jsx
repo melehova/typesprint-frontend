@@ -37,6 +37,10 @@ const CreateRoom = () => {
         }
     }, [roomCreated, navigate]);
 
+    useEffect(() => {
+        document.title = 'New Room - TypeSprint';
+    }, []);
+
     return (
         <Page>
             {authorized

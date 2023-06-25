@@ -8,10 +8,15 @@ import StatisticsBlock from '../../components/StatisticsBlock'
 
 import { timerExpiredSelector } from '../../store/timer/selectors';
 import { userProfileSelector } from '../../store/user/selectors';
+import { useEffect } from 'react';
 
 const Home = () => {
     const timerExpired = useSelector(timerExpiredSelector);
     const authorized = useSelector(userProfileSelector);
+
+    useEffect(() => {
+        document.title = 'TypeSprint';
+    }, [])
 
     return (
         <Page>
