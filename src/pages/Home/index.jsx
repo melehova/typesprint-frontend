@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 import TypingBlock from '../../components/TypingBlock/Single';
 import { H1, H3 } from '../../components/styled';
 import { Page } from '../../components/styled';
-import FinishSingle from '../../modal/FinishSingle';
+import Finish from '../../modal/Finish/Single';
 import StatisticsBlock from '../../components/StatisticsBlock'
 
 import { timerExpiredSelector } from '../../store/timer/selectors';
@@ -24,7 +24,7 @@ const Home = () => {
             }
             <TypingBlock />
             <StatisticsBlock />
-            {timerExpired && <FinishSingle />}
+            {timerExpired && <Finish />}
 
         </Page>
     );

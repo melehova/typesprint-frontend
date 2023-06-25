@@ -75,6 +75,8 @@ export const roomSlice = createSlice({
                 ...rest
             };
         },
+        clearGame: (state) => ({ ...state, game: initialState.game }),
+        resetGameTimer: (state) => ({ ...state, timer: initialState.timer }),
         setGameWords: (state, action) => setGameProperty('words', state, action),
         setGameTypedWords: (state, action) => setGameProperty('typedWords', state, action),
         setGameTypedPart: (state, action) => setGameProperty('typedPart', state, action),
@@ -96,7 +98,6 @@ export const roomSlice = createSlice({
         setGameTimerStarted: (state, action) => {
             state.timer.timerStarted = action.payload;
         },
-        resetGameTimer: () => initialState.timer,
         setGameProgress: ({ game, ...rest }) => {
             const { typedPart, typedWords, initCharsCount } = game;
             const progress = (typedPart.length + arrayElementsLength(typedWords)) * 100 / initCharsCount;
@@ -111,11 +112,13 @@ export const roomSlice = createSlice({
         setGameMembersProgress: ({ members, ...rest }, { payload }) => {
             const updated = members
                 .map(m => {
-                    const { progress, speedWPM } = payload[m.userId] || m;
+                    const { progress, speedWPM, speedCPM, accuracy } = payload[m.userId] || m;
                     return {
                         ...m,
                         progress,
-                        speedWPM
+                        speedWPM,
+                        speedCPM,
+                        accuracy
                     }
                 })
                 .sort((a, b) => b.progress - a.progress);

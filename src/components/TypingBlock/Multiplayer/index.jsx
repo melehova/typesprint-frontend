@@ -35,7 +35,7 @@ const TypingBlock = () => {
         totalChars,
         progress } = useSelector(roomGameSelector);
 
-    const { speedWPM } = useSelector(statisticsSelector);
+    const statisticsData = useSelector(statisticsSelector);
     const roomId = useSelector(roomIdSelector);
 
     const inputRef = useRef(null);
@@ -58,14 +58,14 @@ const TypingBlock = () => {
         }
 
         dispatch(setGameProgress());
-        socket.emit('updateProgressAndSpeed', roomId, progress, speedWPM);
+        socket.emit('updateProgressAndSpeed', roomId, progress, { ...statisticsData });
 
         socket.on('updatedProgressAndSpeed', onUpdatedProgressAndSpeed);
 
         return () => {
             socket.off('updatedProgressAndSpeed', onUpdatedProgressAndSpeed);
         }
-    }, [progress, speedWPM, roomId, dispatch])
+    }, [progress, statisticsData, roomId, dispatch])
 
     const handleTypingWord = (e) => {
         const { target, nativeEvent } = e;
