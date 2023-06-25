@@ -2,13 +2,13 @@ import { useSelector } from 'react-redux';
 import TimerSingle from '../Timer/Single';
 import TimerMultiplayer from '../Timer/Multiplayer';
 import { StyledWrapper, Property, PropertyBlock } from './styled';
-import { symbols } from '../../assets/symbols'
 import { userProfileSelector } from '../../store/user/selectors';
 import { statisticsSelector } from '../../store/statistics/selectors';
 import { useSingleGame } from '../../utils/hooks';
+import { levelToSymbol, levelToWord } from '../../utils/levels';
 
 const StatisticsBlock = () => {
-    const { speedWPM, accuracy, speedCPM } = useSelector(statisticsSelector);
+    const { speedWPM, accuracy, speedCPM, level } = useSelector(statisticsSelector);
     const authorized = useSelector(userProfileSelector);
     const isSingle = useSingleGame();
 
@@ -41,9 +41,9 @@ const StatisticsBlock = () => {
             {authorized &&
                 <PropertyBlock>
                     <Property>
-                        {symbols.firstPlaceMedal}
+                        {levelToSymbol[level]}
                     </Property>
-                    TODO
+                    {levelToWord[level]}
                 </PropertyBlock>
             }
 

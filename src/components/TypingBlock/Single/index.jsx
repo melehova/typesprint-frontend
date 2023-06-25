@@ -13,7 +13,8 @@ import {
     setSpeedWPM,
     resetStatistics,
     setAccuracy,
-    setSpeedCPM
+    setSpeedCPM,
+    setLevel
 } from '../../../store/statistics/slice'
 import { timerSelector } from '../../../store/timer/selectors';
 import { moveCaret } from '../../../utils/moveCaret';
@@ -69,6 +70,7 @@ const TypingBlock = React.memo(() => {
 
     useEffect(() => {
         dispatch(setAccuracy({ correctChars, totalChars }));
+        dispatch(setLevel());
     }, [correctChars, totalChars, dispatch]);
 
     const handleTypingWord = (e) => {

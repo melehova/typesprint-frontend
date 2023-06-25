@@ -1,6 +1,6 @@
 import styled from "styled-components";
 import { colors } from "../../../assets/colors";
-import { buttonFont, subSloganFont } from "../../../assets/fonts";
+import { buttonFont, propertyFont, subSloganFont } from "../../../assets/fonts";
 
 export const StyledWPM = styled.span`
 background: ${colors.secondary}99;
@@ -16,4 +16,9 @@ color: ${colors.black};
 
 export const StyledAccuracy = styled.span`
 ${buttonFont};
+`;
+
+export const StyledLevelSymbol = styled.div`
+${propertyFont}
+color: ${colors.black};
 `;
