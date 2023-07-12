@@ -1,6 +1,5 @@
-import { Page, H2 } from '../../components/styled'
-import { StyledRoomBlock, StyledRowBlock, StyledUrl, StyledCopyIcon, StyledButtonGroup, StyledMemberList } from './styled'
-import { StyledButton, StyledDangerButton } from '../../components/styled';
+import { Page, H2, StyledButtonGroup, StyledButton, StyledDangerButton } from '../../components/styled'
+import { StyledRoomBlock, StyledRowBlock, StyledUrl, StyledCopyIcon, StyledMemberList } from './styled'
 
 import { useDispatch, useSelector } from 'react-redux';
 import { userProfileSelector } from '../../store/user/selectors';
