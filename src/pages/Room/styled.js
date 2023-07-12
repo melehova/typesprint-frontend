@@ -6,15 +6,6 @@ import { borderRadius } from '../../assets/borderRadius';
 
 import CopyAllIcon from '@mui/icons-material/CopyAll';
 
-export const StyledButtonGroup = styled.div`
-display: flex;
-justify-content: space-between;
-align-items: center;
-align-self: stretch;
-margin-top:2rem;
-`;
-
-
 export const StyledRoomBlock = styled(Board)`
 padding: 2rem 3rem; 
 margin: 5rem;

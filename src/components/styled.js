@@ -72,3 +72,11 @@ background: transparent;
 color: ${colors.danger};
 border: 2px solid ${colors.danger};
 `;
+
+export const StyledButtonGroup = styled.div`
+display: flex;
+justify-content: space-between;
+align-items: center;
+align-self: stretch;
+margin-top:2rem;
+`;
