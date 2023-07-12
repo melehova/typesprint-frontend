@@ -48,10 +48,9 @@ const TypingBlock = () => {
     const userId = useSelector(userIdSelector);
 
     const [place, setPlace] = useState('');
-
-    useEffect(() => {
-        dispatch(setAccuracy({ correctChars, totalChars }));
-    }, [correctChars, totalChars, dispatch]);
+    const [currentLetter, setCurrentLetter] = useState(null);
+    const [correctLetter, setCorrectLetter] = useState(null);
+    const [action, setAction] = useState(null);
 
     useEffect(() => {
         moveCaret(inputRef.current);
@@ -59,9 +58,8 @@ const TypingBlock = () => {
     }, [dispatch])
 
     useEffect(() => {
-        dispatch(setGameProgress());
-        socket.emit('updateProgressAndSpeed', roomId, progress, { ...statisticsData });
-    }, [dispatch, progress, roomId, statisticsData, typedPart])
+        socket.emit('updateProgressAndSpeed', roomId, progress, { ...statisticsData, currentLetter, correctLetter, action });
+    }, [dispatch, typedPart])
 
     useEffect(() => {
         const onUpdatedProgressAndSpeed = (data) => {
@@ -94,6 +92,7 @@ const TypingBlock = () => {
 
         dispatch(setGameTotalChars(totalChars + 1));
         const [currentPart, ...rest] = words;
+        setCorrectLetter(currentPart[0]);
 
         if (letter === currentPart[0]) {
             // correct typing
@@ -103,6 +102,8 @@ const TypingBlock = () => {
                 dispatch(setGameWords([... new Set([currentPart.slice(1), ...rest])]));
                 dispatch(setGameCorrectChars(correctChars + 1));
                 dispatch(setSpeedCPM({ chars: correctChars, timeLeft, timerDuration }));
+                setCurrentLetter(letter);
+                setAction('correct');
                 if (currentPart.length === 1) {
                     // if the end of the word
                     dispatch(setGameIsCompleted(true));
@@ -112,10 +113,13 @@ const TypingBlock = () => {
             // if deleted 
             target.innerText = target.innerText.trim();
             const deleted = typedPart.slice(target.innerText.length);
+            setAction('delete');
+            setCurrentLetter(null);
 
             if (target.innerText + deleted + currentPart === currentWord) {
                 // if deleted correct char
                 dispatch(setGameWords([(deleted + currentPart), ...rest]));
+                setAction('deletedCorrect');
 
             } else if (target.innerText + currentPart === currentWord) {
                 // if deleted and became correct
@@ -133,6 +137,9 @@ const TypingBlock = () => {
                 dispatch(setGameCurrentWord(rest[0]));
                 dispatch(setGameWords(rest));
                 dispatch(setGameCorrectChars(correctChars + 1));
+                setAction('completeWord')
+                setCurrentLetter(null);
+
             } else {
                 // just space or some space char 
                 target.innerText = target.innerText.trim();
@@ -140,11 +147,15 @@ const TypingBlock = () => {
         } else {
             // if incorrect typing
             dispatch(setGameIsCorrect(false));
+            setAction('incorrect');
         }
 
         // move caret to the end of input
         moveCaret(inputRef.current);
         dispatch(setGameTypedPart(target.innerText));
+
+        dispatch(setAccuracy({ correctChars, totalChars }));
+        dispatch(setGameProgress());
     }
 
     return (
