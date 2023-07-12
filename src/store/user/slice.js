@@ -9,7 +9,6 @@ export const userSlice = createSlice({
   initialState,
   reducers: {
     setUserProfile: (state, action) => {
-        console.log('set profile', action.payload);
       state.userProfile = action.payload;
     },
     clearUserProfile: (state) => {
