@@ -2,13 +2,14 @@ import { useDispatch, useSelector } from "react-redux"
 import { StyledCol, StyledTableHeader, StyledTableRow } from "./styled"
 import { StyledFinish } from "../styled";
 import { roomHostSelector, roomIdSelector, roomMembersSelector } from "../../../store/room/selectors"
-import { StyledButton } from "../../../components/styled";
+import { StyledButton, StyledDangerButton, StyledButtonGroup } from "../../../components/styled";
 import { socket } from "../../../services/socket";
 import { userProfileSelector } from "../../../store/user/selectors";
 import { useEffect } from "react";
 import { useNavigate } from 'react-router-dom';
 import { clearGame, resetGameTimer, setGameTimerStarted, setRoom } from "../../../store/room/slice";
 import { resetStatistics } from "../../../store/statistics/slice";
+import { clearRoom } from "../../../store/room/slice";
 
 const Finish = () => {
     const roomMembers = useSelector(roomMembersSelector);
@@ -18,6 +19,11 @@ const Finish = () => {
 
     const dispatch = useDispatch();
     const navigate = useNavigate();
+
+    const handleLeaveRoom = () => {
+        socket.disconnect();
+        dispatch(clearRoom());
+    }
 
     const handleNewGame = () => {
         socket.emit('restartGame', roomId);
@@ -30,7 +36,6 @@ const Finish = () => {
             dispatch(setRoom(roomInfo));
             dispatch(resetGameTimer());
             dispatch(setGameTimerStarted(Date.now()));
-            console.log('helo');
             navigate('/room/u');
         }
 
@@ -60,10 +65,12 @@ const Finish = () => {
                     </StyledTableRow>
                 ))
             }
-            {authorized && authorized.userId === roomHost &&
-                <StyledButton onClick={handleNewGame}>New game</StyledButton>
-            }
-
+            <StyledButtonGroup>
+                <StyledDangerButton onClick={handleLeaveRoom}>Leave Room</StyledDangerButton>
+                {authorized && authorized.userId === roomHost &&
+                    <StyledButton onClick={handleNewGame}>New game</StyledButton>
+                }
+            </StyledButtonGroup>
         </StyledFinish>
     )
 }
