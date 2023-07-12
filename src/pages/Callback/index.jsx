@@ -17,7 +17,7 @@ const Callback = () => {
     useEffect(() => {
         const fetchUserProfile = async () => {
             try {
-                const response = await axios.get('http://localhost:8080/api/profile');
+                const response = await axios.get(import.meta.env.VITE_API_URL + '/profile');
                 dispatch(setUserProfile(response.data));
                 navigate(-3);
             } catch (error) {

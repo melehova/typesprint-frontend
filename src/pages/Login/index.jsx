@@ -2,7 +2,7 @@ import { useEffect } from "react"
 
 const Login = () => {
     useEffect(() => {
-        window.location.href = 'http://localhost:8080/api/login';
+        window.location.href = import.meta.env.VITE_API_URL + '/login';
     })
 
     return (<></>)

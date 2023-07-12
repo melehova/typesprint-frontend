@@ -7,11 +7,11 @@ import { Fragment } from 'react';
 
 const Header = () => {
     const handleSignIn = async () => {
-        window.location.href = 'http://localhost:8080/api/login';
+        window.location.href = import.meta.env.VITE_API_URL + '/login';
     };
 
     const handleSignOut = async () => {
-        window.location.href = 'http://localhost:8080/api/logout'
+        window.location.href = import.meta.env.VITE_API_URL + '/logout'
     }
     const authorized = useSelector(userProfileSelector);
     const { name, photo } = authorized || {};
